@@ -34,6 +34,38 @@ Live transcript and translation during the call. Summary, decisions and action i
 
 ---
 
+<details>
+<summary><b>Contents</b></summary>
+
+- [Demo](#demo)
+- [The problem](#the-problem)
+- [How Whysly solves it](#how-whysly-solves-it)
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [How it works](#how-it-works): [workflow](#workflow-of-a-meeting), [voice processing](#voice-processing-step-by-step), [the AI layer](#the-ai-layer)
+- [Language packs](#language-packs)
+- [Privacy and security](#privacy-and-security)
+- [Getting started](#getting-started)
+- [Tech stack](#tech-stack)
+- [Project structure](#project-structure)
+- [Roadmap](#roadmap)
+
+</details>
+
+## Demo
+
+<div align="center">
+
+<a href="https://whysly.vercel.app/demo/whysly-demo.mp4">
+  <img src="site/public/demo/whysly-demo-thumb.jpg" alt="Watch the narrated Whysly demo" width="100%">
+</a>
+
+**[▶ Watch the narrated demo](https://whysly.vercel.app/demo/whysly-demo.mp4)** · also on the [website](https://whysly.vercel.app/#demo)
+
+</div>
+
+A real client call recorded live on Windows: the client switches between English, Urdu and Hindi, Whysly transcribes and translates each line, suggests replies using the brief, answers a question about the meeting, and writes the notes PDF when the call ends. The narration then walks through the architecture. The other participants are synthesized voices played through the real system-audio and microphone paths.
+
 ## The problem
 
 Every meeting creates work: decisions, deadlines, promises to send something by Friday. Most of it is lost.
@@ -69,6 +101,21 @@ You can leave Whysly documenting a meeting you can only half attend, and read th
 - **Hidden from screen share**: like presenter notes, you see Whysly and people watching your shared screen don't (can be turned off).
 - **Resilient by design**: up to five API keys with automatic rotation, fallback across models, hedged requests and a stall timeout.
 - **Private**: no server and no account. Audio goes from your computer to Google under your own key. Keys are encrypted with Windows data protection.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="33%"><img src="site/public/shots/app-hindi-reply.png" alt="A Hindi question translated into English, with a suggested reply"></td>
+    <td width="33%"><img src="site/public/shots/app-ask.png" alt="Asking the meeting what was requested and by when"></td>
+    <td width="33%"><img src="site/public/shots/app-language-packs.png" alt="Language packs in Settings"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Hindi translated live, with a reply that uses the brief</sub></td>
+    <td align="center"><sub>Ask the meeting: answered from the transcript, with the quote</sub></td>
+    <td align="center"><sub>Language packs, installed from Settings</sub></td>
+  </tr>
+</table>
 
 ### Use cases
 
@@ -117,6 +164,37 @@ flowchart LR
     NOTES -- "transcript in, JSON out" --> GEM
     NOTES --> DOCS
     GH -- "install pack" --> REQ
+```
+
+### Workflow of a meeting
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor You
+    participant App as Whysly (renderer)
+    participant Main as Main process
+    participant AI as Google Gemini
+    participant Disk as DocumentsWhysly
+
+    You->>App: Write a brief, press Ctrl+Alt+R
+    loop Every utterance, up to 3 in parallel
+        App->>Main: 16 kHz PCM (They: meeting audio, You: mic)
+        Main->>Main: Voice activity detection cuts a WAV utterance
+        Main->>AI: Audio + brief + recent transcript + language packs
+        AI-->>Main: Streamed LANG / TEXT / TRANSLATION / REPLY
+        Main-->>App: Line shown as soon as TEXT is complete
+        Main-->>App: Suggested reply streams into the card
+    end
+    You->>App: "What did they ask me to send?"
+    App->>Main: Question + transcript
+    Main->>AI: Answer from the transcript only
+    AI-->>App: Answer with the quote
+    You->>App: Press Ctrl+Alt+E
+    Main->>AI: Full transcript, JSON output requested
+    AI-->>Main: Summary, decisions, action items, Q&A
+    Main->>Main: Validate JSON, render HTML
+    Main->>Disk: Notes as PDF and Markdown
 ```
 
 ### Voice processing, step by step
@@ -233,6 +311,10 @@ For development, a key can also come from the `GEMINI_API_KEY` environment varia
 Pushing a `v*` tag runs [`release.yml`](.github/workflows/release.yml): install, test, build the NSIS installer and publish it to GitHub Releases. Every push to `main` runs the tests in [`ci.yml`](.github/workflows/ci.yml). The website in [`site/`](site) is a Next.js app deployed to Vercel on every push.
 
 ## Tech stack
+
+<p>
+  <img src="https://skillicons.dev/icons?i=electron,nodejs,js,html,css,nextjs,react,ts,tailwind,vercel,githubactions&perline=11" alt="Electron, Node.js, JavaScript, HTML, CSS, Next.js, React, TypeScript, Tailwind CSS, Vercel, GitHub Actions">
+</p>
 
 | Layer | Technology |
 |---|---|

@@ -1,22 +1,27 @@
-/* Whysly UI. Solid surfaces, one accent, no gradients, no decorative stripes. */
+/* Whysly UI. Dark glass: translucent layers over the Windows acrylic backdrop,
+   hairline borders and one accent. The light theme stays solid. */
 :root {
-  --bg: #141414;
-  --surface: #1c1c1c;
-  --surface-2: #242424;
-  --line: #2e2e2e;
-  --line-strong: #3a3a3a;
-  --text: #ededed;
-  --text-2: #b4b4b4;
-  --muted: #8c8c8c;
-  --accent: #4c8dff;
-  --accent-text: #0b1220;
-  --primary-bg: #ededed;
-  --primary-text: #141414;
-  --live: #e5484d;
-  --ok: #46a758;
-  --focus: #4c8dff;
-  --radius: 10px;
-  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --bg: rgba(22, 22, 28, 0.66);
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-2: rgba(255, 255, 255, 0.1);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.15);
+  --text: #f5f5f7;
+  --text-2: rgba(235, 235, 245, 0.72);
+  --muted: rgba(235, 235, 245, 0.46);
+  --accent: #8e8cff;
+  --accent-text: #0b0b1a;
+  --accent-tint: rgba(142, 140, 255, 0.14);
+  --primary-bg: rgba(255, 255, 255, 0.94);
+  --primary-text: #0a0a0c;
+  --live: #ff453a;
+  --ok: #32d74b;
+  --focus: #8e8cff;
+  --radius: 14px;
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --font: -apple-system, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: -apple-system, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   color-scheme: dark;
 }
 :root[data-theme="light"] {
@@ -35,6 +40,9 @@
   --live: #cd2b31;
   --ok: #2a7e3b;
   --focus: #1f5fd6;
+  --accent-tint: rgba(31, 95, 214, 0.08);
+  --glass-highlight: none;
+  --glass-shadow: none;
   color-scheme: light;
 }
 
@@ -359,3 +367,75 @@ a { color: var(--accent); }
 .about-actions { margin-top: 12px; }
 .answer { color: var(--text-2); }
 .pack-empty { padding: 8px 10px; margin: 0; }
+
+/* ── Glass treatments ── */
+.titlebar { border-bottom-color: var(--line); background: rgba(255, 255, 255, 0.02); }
+.view h1 { font-family: var(--font-display); font-size: 21px; letter-spacing: -0.02em; }
+.status { background: var(--surface-2); box-shadow: var(--glass-highlight); }
+.status.live { background: rgba(255, 69, 58, 0.16); color: #ffd7d4; }
+:root[data-theme="light"] .status.live { color: var(--text); }
+.icon-btn { border-radius: 9px; transition: background 0.15s, color 0.15s; }
+.btn {
+  height: 38px;
+  border-radius: 11px;
+  border-color: var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--glass-highlight);
+  backdrop-filter: blur(20px) saturate(160%);
+  transition: background 0.15s, transform 0.1s;
+}
+.btn:active { transform: scale(0.98); }
+.btn.primary { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); }
+.btn.block { height: 42px; border-radius: 12px; }
+.input, textarea.input, select.input, .ask textarea {
+  border-radius: 11px;
+  border-color: var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--glass-highlight);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input:focus, textarea.input:focus, select.input:focus, .ask textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(142, 140, 255, 0.25);
+}
+select.input option { background: #1c1c22; color: var(--text); }
+.segmented { padding: 3px; border-radius: 11px; background: rgba(118, 118, 128, 0.24); }
+.segmented button { border-radius: 8px; }
+.segmented button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.16); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25), var(--glass-highlight); }
+:root[data-theme="light"] .segmented { background: var(--surface-2); }
+:root[data-theme="light"] .segmented button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); }
+.card, .answer, .key-row, .pack-list {
+  border-color: var(--line);
+  background: var(--surface);
+  box-shadow: var(--glass-highlight);
+  backdrop-filter: blur(24px) saturate(160%);
+}
+.card, .answer { border-radius: var(--radius); }
+.key-row, .pack-list { border-radius: 12px; }
+.feed { padding: 12px 14px 4px; }
+.line { padding: 10px 2px 11px; border-bottom-color: var(--line); }
+.line.them .who { color: var(--accent); }
+.lang { border-radius: 6px; background: var(--surface-2); }
+.reply {
+  margin: 0 12px;
+  border-radius: 16px;
+  border-color: rgba(142, 140, 255, 0.32);
+  background: var(--accent-tint);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  backdrop-filter: blur(28px) saturate(170%);
+}
+.reply-title { color: var(--accent); }
+.footer { border-top-color: var(--line); background: rgba(255, 255, 255, 0.02); }
+.switch i { background: rgba(120, 120, 128, 0.36); }
+.switch input:checked + i { background: var(--ok); }
+.toast {
+  border-radius: 14px;
+  background: rgba(40, 40, 48, 0.82);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  backdrop-filter: blur(30px) saturate(170%);
+}
+:root[data-theme="light"] .toast { background: #161616; color: #fff; border-color: #161616; }
+.toast.error { background: rgba(255, 69, 58, 0.9); color: #fff; }

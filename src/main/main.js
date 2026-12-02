@@ -3,6 +3,7 @@
 const path = require('path');
 const fs = require('fs');
 const { app, BrowserWindow, ipcMain, globalShortcut, Tray, Menu, nativeImage, shell, session, safeStorage, clipboard, screen, desktopCapturer } = require('electron');
+const ACRYLIC = process.platform === 'win32' && Number(require('os').release().split('.')[2]) >= 22621;
 const logger = require('./logger');
 const { SettingsStore } = require('./settings');
 const { LanguagePacks } = require('./language-packs');
@@ -62,7 +63,8 @@ function createWindow() {
     minHeight: 480,
     frame: false,
     show: false,
-    backgroundColor: settings.get('theme') === 'light' ? '#ffffff' : '#141414',
+    // Windows 11 22H2+ draws a blurred acrylic backdrop behind the translucent dark theme
+    ...(ACRYLIC ? { backgroundMaterial: 'acrylic', backgroundColor: '#00000000' } : { backgroundColor: settings.get('theme') === 'light' ? '#ffffff' : '#141414' }),
     icon: ICON,
     title: 'Whysly',
     alwaysOnTop: true,
