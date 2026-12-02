@@ -1,0 +1,32 @@
+name: Release
+
+# Push a tag such as v1.0.0 to build the Windows installer and publish it as
+# a GitHub Release. The website's download button always points to the
+# latest release's Whysly-Setup.exe.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Build the installer
+        run: npm run build:win
+      - name: Publish the release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Whysly ${{ github.ref_name }}
+          files: dist/Whysly-Setup.exe
+          generate_release_notes: true
