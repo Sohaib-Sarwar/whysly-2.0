@@ -399,7 +399,7 @@
     if (demo.packs && demo.packs.length) {
       show('settings');
       await sleep(900);
-      $('packList').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      $('packList').previousElementSibling.previousElementSibling.scrollIntoView({ behavior: 'smooth', block: 'start' });
       await sleep(1600);
       for (const id of demo.packs) {
         const row = document.querySelector(`[data-pack-install="${id}"]`);
@@ -412,6 +412,7 @@
       show('home');
       await sleep(700);
     }
+    await sleep(Math.max(0, launched + (demo.briefAtMs || 0) - Date.now()));
     await typeInto($('brief'), demo.brief);
     $('brief').dispatchEvent(new Event('change'));
     await sleep(Math.max(900, launched + (demo.minIntroMs || 0) - Date.now()));

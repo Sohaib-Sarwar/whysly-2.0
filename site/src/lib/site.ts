@@ -27,30 +27,26 @@ export const languagePacks = [
 export const faqs = [
   {
     q: "Is Whysly free?",
-    a: "Yes. Whysly is free and open source under the MIT licence. It uses your own Google Gemini API key, which you can create for free in Google AI Studio; the free tier is enough for normal meetings, and you can add up to five keys.",
+    a: "Yes. Free and open source under MIT. It runs on your own Google Gemini API key, and the free tier covers normal meetings.",
   },
   {
     q: "Can it document a meeting I can't fully attend?",
-    a: "Yes, as long as the call is open on your computer. Join the call, choose Meeting only so Whysly listens to the other participants, and start it. You can work on something else; when the meeting ends you get the summary, decisions, action items and every question that was asked, with the full transcript. Whysly doesn't join meetings by itself.",
+    a: "Yes, as long as the call is open on your computer. Choose Meeting only, start it, and read the summary, decisions and action items when it ends.",
   },
   {
-    q: "How does it hear the meeting?",
-    a: "It records what your computer plays, which is the other people in Meet, Teams, Zoom or any call app, and, if you choose, your microphone as a separate stream. Nothing joins your call and no bot appears in the participant list.",
+    q: "Does a bot join my call?",
+    a: "No. Whysly listens to your computer's audio and, if you want, your microphone. Nobody new appears in the meeting.",
   },
   {
     q: "Which languages does it understand?",
-    a: "Gemini recognises speech in many languages. Language packs, installed from Settings, make the ones you expect reliable: Urdu, Hindi, Punjabi, Bengali, Arabic, Persian, Turkish, Spanish, French, German, Portuguese and Mandarin, with English built in. Translations and notes can be written in ten languages.",
-  },
-  {
-    q: "How fast is it?",
-    a: "In our recorded demo on a Windows laptop, each line appeared about two seconds after the speaker stopped, and the suggested reply followed while it was still being written.",
+    a: "English is built in. Install Urdu, Hindi, Punjabi, Bengali, Arabic, Persian, Turkish, Spanish, French, German, Portuguese or Mandarin from Settings. Notes can be written in ten languages.",
   },
   {
     q: "Where does my data go?",
-    a: "Speech segments go from your computer straight to Google Gemini under your own key. There is no Whysly server and no account. Notes are saved only on your computer, and your API keys are encrypted with Windows data protection.",
+    a: "From your computer straight to Google under your key. No Whysly server, no account. Notes stay on your computer and keys are encrypted.",
   },
   {
     q: "Is it okay to use in my meeting?",
-    a: "Ask first. Transcribing people without their consent is illegal in some places. Use Whysly where everyone in the meeting has agreed to it being transcribed.",
+    a: "Ask first. Recording people without consent is illegal in some places. Use Whysly where everyone has agreed.",
   },
 ] as const;

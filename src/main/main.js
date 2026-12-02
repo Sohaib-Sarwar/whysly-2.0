@@ -348,6 +348,7 @@ function readDemoConfig() {
       brief: script.brief || '',
       packs: script.packs || [],
       minIntroMs: script.minIntroMs || 0,
+      briefAtMs: script.briefAtMs || 0,
       actions: script.actions || [],
       // The other side's clips are played by the call window, like a real meeting app
       clips: script.clips.filter((c) => c.speaker === 'you')
