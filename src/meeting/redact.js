@@ -3,6 +3,12 @@
 // checked). Checksums keep order numbers, dates and amounts from being masked.
 const IBAN = /\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){2,7}(?: ?[A-Z0-9]{1,4})?\b/g;
 const EMAIL = /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.[\p{L}]{2,}/gu;
+// Emails as they are spoken and transcribed: "ayesha at northwindfoods.com",
+// "ayesha at northwind foods dot com". A known top-level domain is required, so
+// ordinary phrases with "at" are left alone.
+const TLD = '(?:com|org|net|io|co|ai|app|dev|edu|gov|biz|info|me|uk|pk|in|de|fr|es|it|nl|ae|sa|tr|cn|au|ca|us)';
+const LABEL = '[\\p{L}\\p{N}-]+(?: [\\p{L}\\p{N}-]+){0,2}';
+const SPOKEN_EMAIL = new RegExp(`[\\p{L}\\p{N}._%+-]+ (?:at|@) ${LABEL}(?:(?:\\.| dot )${LABEL})*(?:\\.| dot )${TLD}\\b`, 'giu');
 const CARD = /\b\d(?:[ -]?\d){12,18}\b/g;
 const PHONE = /(?<![\w+])\+?\(?\d[\d ().-]{7,}\d(?!\w)/g;
 
@@ -32,6 +38,7 @@ function redactText(input) {
   let text = String(input == null ? '' : input);
   text = text.replace(IBAN, (m) => (ibanValid(m) ? mask('bank account') : m));
   text = text.replace(EMAIL, () => mask('email'));
+  text = text.replace(SPOKEN_EMAIL, () => mask('email'));
   text = text.replace(CARD, (m) => {
     const d = m.replace(/\D/g, '');
     return d.length >= 13 && d.length <= 19 && luhn(d) ? mask('card number') : m;

@@ -65,3 +65,23 @@ test('action items export as spreadsheet-safe CSV', () => {
   assert.strictEqual(rows[1], '"Send plan, with ""dates""",You,Friday,Kickoff,2026-12-01');
   assert.ok(rows[2].startsWith(`"'=HYPERLINK`), 'formulas are neutralised');
 });
+
+test('emails transcribed as spoken are masked too', () => {
+  const cases = [
+    'Please send both to Aysha at northwindfoods.com. That is everything.',
+    'Send it to ayesha at northwind foods dot com, thanks.',
+    'My address is rohan.mehta at acme dot co dot in.',
+  ];
+  for (const input of cases) {
+    const { text, count } = redactText(input);
+    assert.strictEqual(count, 1, input);
+    assert.ok(!/northwind|acme/i.test(text), text);
+    assert.match(text, /\[email\]/);
+  }
+});
+
+test('ordinary sentences with "at" are not mistaken for emails', () => {
+  for (const input of ['Look at the plan by Friday.', 'We meet at 10 at the office.', 'Hosting is at Frankfurt dot the EU region.']) {
+    assert.strictEqual(redactText(input).count, 0, input);
+  }
+});

@@ -166,7 +166,7 @@ async function endMeeting() {
   const finished = await pipeline.end();
   if (!finished || !finished.doneLines().length) {
     setState('idle');
-    send('notice', { level: 'info', message: 'Nothing was said, so there are no notes to write.' });
+    send('notice', { level: 'info', message: 'Nothing was said. No notes written.' });
     return null;
   }
   try {

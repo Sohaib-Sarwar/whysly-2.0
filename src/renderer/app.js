@@ -22,6 +22,7 @@
     if (name !== 'settings' && view !== 'settings') previousView = view;
     if (name === 'settings' && view !== 'settings') previousView = view;
     view = name;
+    if (!$('toast').classList.contains('error')) $('toast').hidden = true;
     document.querySelectorAll('.view').forEach((v) => { v.hidden = v.id !== `view-${name}`; });
     if (name === 'settings') renderSettings();
   }
@@ -76,12 +77,12 @@
 
   // ── Live transcript ──
   function resetFeed() {
-    $('feed').innerHTML = '<div class="empty" id="feedEmpty"><span data-icon="hearing"></span>Listening. What people say appears here.</div>';
+    $('feed').innerHTML = '<div class="empty" id="feedEmpty"><span data-icon="hearing"></span>Listening…</div>';
     Icons.hydrate($('feed'));
     $('reply').hidden = true;
     reply = { lineId: null, text: '' };
     $('endBtn').disabled = false;
-    $('endBtn').innerHTML = '<span data-icon="description"></span>End and write notes';
+    $('endBtn').innerHTML = '<span data-icon="description"></span>End meeting';
     Icons.hydrate($('endBtn'));
   }
 
@@ -181,7 +182,8 @@
 
   function autoGrow(el) {
     el.style.height = 'auto';
-    el.style.height = Math.min(110, el.scrollHeight) + 'px';
+    el.style.height = el.scrollHeight + 'px';
+    if (el === document.activeElement && el.selectionEnd === el.value.length) el.scrollTop = el.scrollHeight;
   }
 
   // ── Notes ──
@@ -193,21 +195,22 @@
       `<p class="meta">${report.minutes} min · ${report.lines.length} lines · notes in ${esc(report.targetLanguage)}</p>`
     ];
     if (report.error) parts.push(`<p class="msg error">The summary couldn't be written (${esc(report.error)}). The transcript was still saved.</p>`);
-    if (report.summary) parts.push('<h2>Summary</h2>', `<p>${esc(report.summary)}</p>`);
-    if (report.decisions.length) parts.push('<h2>Decisions</h2>', list(report.decisions));
+    const card = (title, body, cls = '') => parts.push(`<section class="card n-card ${cls}"><h2>${title}</h2>${body}</section>`);
+    if (report.summary) card('Summary', `<p>${esc(report.summary)}</p>`);
+    if (report.decisions.length) card('Decisions', list(report.decisions));
     if (report.actionItems.length) {
-      parts.push('<h2>Action items</h2><table>' + report.actionItems.map((a) =>
+      card('Action items', '<table>' + report.actionItems.map((a) =>
         `<tr><td class="owner">${esc(a.owner)}</td><td>${esc(a.task)}</td><td class="due">${esc(a.due || '—')}</td></tr>`).join('') + '</table>');
     }
+    if (report.risks && report.risks.length) card('Risks and blockers', list(report.risks), 'risk');
     if (report.questions.length) {
-      parts.push('<h2>Questions asked</h2><ul>' + report.questions.map((q) =>
-        `<li><b>${esc(q.question)}</b><br><span class="answer">${esc(q.answer || 'Not answered')}</span></li>`).join('') + '</ul>');
+      card('Questions asked', '<ul>' + report.questions.map((q) =>
+        `<li><b>${esc(q.question)}</b><br><span class="qa-answer">${esc(q.answer || 'Not answered')}</span></li>`).join('') + '</ul>');
     }
-    if (report.risks && report.risks.length) parts.push('<h2>Risks and blockers</h2>', `<ul class="risks">${report.risks.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`);
-    if (report.openQuestions.length) parts.push('<h2>Still open</h2>', list(report.openQuestions));
+    if (report.openQuestions.length) card('Still open', list(report.openQuestions));
     if (report.followUpEmail) {
-      parts.push(`<div class="email-head"><h2>Follow-up email</h2><button class="btn" id="copyEmail"><span data-icon="mail"></span>Copy</button></div>`,
-        `<div class="email"><p class="subj">${esc(report.followUpEmail.subject)}</p><p class="body">${esc(report.followUpEmail.body)}</p></div>`);
+      parts.push(`<section class="card n-card"><div class="email-head"><h2>Follow-up email</h2><button class="btn" id="copyEmail"><span data-icon="mail"></span>Copy</button></div>` +
+        `<div class="email"><p class="subj">${esc(report.followUpEmail.subject)}</p><p class="body">${esc(report.followUpEmail.body)}</p></div></section>`);
     }
     $('notesBody').innerHTML = parts.join('');
     Icons.hydrate($('notesBody'));
@@ -223,7 +226,7 @@ ${report.followUpEmail.body}`);
     const saved = ['PDF', 'Markdown'].concat(report.csvPath ? ['CSV'] : []).join(', ');
     $('notesSavedText').textContent = report.redactions
       ? `Saved (${saved}). ${report.redactions} sensitive value${report.redactions === 1 ? '' : 's'} masked.`
-      : `Saved to Documents\Whysly (${saved}).`;
+      : `Saved to Documents\\Whysly (${saved}).`;
     $('openCsv').hidden = !report.csvPath;
     show('notes');
   }
@@ -232,7 +235,7 @@ ${report.followUpEmail.body}`);
   async function renderSettings() {
     settings = await api.settings.get();
     $('keyList').innerHTML = settings.keys.length
-      ? settings.keys.map((k, i) => `<div class="key-row"><span data-icon="key"></span><span>Key ${i + 1} · ${esc(k)}</span><button class="icon-btn" data-remove="${i}" aria-label="Remove key"><span data-icon="delete"></span></button></div>`).join('')
+      ? settings.keys.map((k, i) => `<div class="key-row"><span data-icon="key"></span><span class="key-name">Key ${i + 1} · ${esc(k)}</span><button class="icon-btn" data-remove="${i}" aria-label="Remove key"><span data-icon="delete"></span></button></div>`).join('')
       : '<p class="hint">No keys yet.</p>';
     Icons.hydrate($('keyList'));
     $('optReplies').checked = !!settings.suggestReplies;
@@ -266,8 +269,8 @@ ${report.followUpEmail.body}`);
     const result = await api.languages.install(id);
     await renderPacks();
     notice(result.ok
-      ? { level: 'info', message: `Language pack installed (${result.source}).` }
-      : { level: 'error', message: result.error || 'The language pack could not be installed.' });
+      ? { level: 'info', message: `Pack installed.` }
+      : { level: 'error', message: result.error || 'Could not install the pack.' });
     return result;
   }
 
@@ -344,6 +347,7 @@ ${report.followUpEmail.body}`);
     };
     $('askBtn').onclick = ask;
     $('askInput').addEventListener('input', (e) => autoGrow(e.target));
+    $('brief').addEventListener('input', (e) => autoGrow(e.target));
     $('askInput').addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
@@ -380,7 +384,7 @@ ${report.followUpEmail.body}`);
     $('testKeys').onclick = async () => {
       message($('keyMsg'), 'Testing…', '');
       const result = await api.settings.testKeys();
-      message($('keyMsg'), result.ok ? 'Gemini answered. Your keys work.' : result.error, result.ok ? 'ok' : 'error');
+      message($('keyMsg'), result.ok ? 'Keys work.' : result.error, result.ok ? 'ok' : 'error');
     };
     $('optReplies').onchange = async (e) => { settings = await api.settings.update({ suggestReplies: e.target.checked }); };
     $('optPrivacy').onchange = async (e) => { settings = await api.settings.update({ hideFromScreenShare: e.target.checked }); };
@@ -464,6 +468,7 @@ ${report.followUpEmail.body}`);
     applyTheme(settings.theme);
     $('targetLanguage').innerHTML = settings.languages.map((l) => `<option${l === settings.targetLanguage ? ' selected' : ''}>${l}</option>`).join('');
     $('brief').value = settings.brief || '';
+    requestAnimationFrame(() => autoGrow($('brief')));
     $('audioMode').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === settings.audioMode)));
     bind();
     const current = await api.meeting.state();

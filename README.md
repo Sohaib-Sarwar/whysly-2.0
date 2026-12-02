@@ -6,7 +6,8 @@
 
 **Every meeting, documented and understood.**
 
-Live transcript and translation during the call. Summary, decisions and action items the moment it ends.
+Live transcript and translation in 13 languages during the call, hidden from screen share.
+When it ends: summary, action items, risks and a ready-to-send follow-up email, with sensitive data masked.
 
 [**Website**](https://whysly.vercel.app) · [**Download for Windows**](https://github.com/Sohaib-Sarwar/whysly-2.0/releases/latest/download/Whysly-Setup.exe) · [**How it works**](#how-it-works) · [**Roadmap**](#roadmap)
 
@@ -21,6 +22,21 @@ Live transcript and translation during the call. Summary, decisions and action i
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
 [![Google Gemini](https://img.shields.io/badge/Google%20Gemini-API-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
 [![Vercel](https://img.shields.io/badge/site-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://whysly.vercel.app)
+
+<br>
+
+**Works with the call app you already use**, and any other that plays sound on Windows:
+
+<img alt="Google Meet" src="https://img.shields.io/badge/Google%20Meet-00897B?style=for-the-badge&logo=googlemeet&logoColor=white">
+<img alt="Microsoft Teams" src="https://img.shields.io/badge/Microsoft%20Teams-6264A7?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTIxOS4yNiw4MGgtNy41N0EzMS43MSwzMS43MSwwLDAsMCwyMTYsNjRhMzIsMzIsMCwwLDAtNDUuODgtMjguODVBNDAsNDAsMCwwLDAsOTYuODEsNjRINDBBMTYsMTYsMCwwLDAsMjQsODB2OTZhMTYsMTYsMCwwLDAsMTYsMTZINzYuNjdhNjQsNjQsMCwwLDAsMTE4LjctLjE1QTQwLDQwLDAsMCwwLDIzMiwxNTJWOTIuNzRBMTIuNzYsMTIuNzYsMCwwLDAsMjE5LjI2LDgwWk0xMzYsMzJhMjQsMjQsMCwwLDEsMTUuMDcsNDIuNjhBMTYsMTYsMCwwLDAsMTM2LDY0SDExMy4zOEEyNCwyNCwwLDAsMSwxMzYsMzJaTTg4LDE2MGE4LDgsMCwwLDEtOC04VjExMkg3MmE4LDgsMCwwLDEsMC0xNmgzMmE4LDgsMCwwLDEsMCwxNkg5NnY0MEE4LDgsMCwwLDEsODgsMTYwWm05Niw4YTQ4LDQ4LDAsMCwxLTg5LjU2LDI0SDEzNmExNiwxNiwwLDAsMCwxNi0xNlY5NmgzMlptMC04OEgxNjhhMzkuODksMzkuODksMCwwLDAsNy42LTI5LjZBMTYsMTYsMCwxLDEsMTg0LDgwWm0zMiw3MmEyNCwyNCwwLDAsMS0xNi4zNiwyMi43NUE2Mi43Niw2Mi43NiwwLDAsMCwyMDAsMTY4Vjk2aDE2WiIvPjwvc3ZnPg%3D%3D">
+<img alt="Zoom" src="https://img.shields.io/badge/Zoom-0B5CFF?style=for-the-badge&logo=zoom&logoColor=white">
+<img alt="Slack huddles" src="https://img.shields.io/badge/Slack%20huddles-4A154B?style=for-the-badge&logo=slack&logoColor=white">
+<img alt="Webex" src="https://img.shields.io/badge/Webex-000000?style=for-the-badge&logo=webex&logoColor=white">
+<img alt="Discord" src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white">
+<img alt="WhatsApp" src="https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white">
+<img alt="Telegram" src="https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white">
+<img alt="GoTo Meeting" src="https://img.shields.io/badge/GoTo%20Meeting-F68D2E?style=for-the-badge&logo=gotomeeting&logoColor=white">
+<img alt="Jitsi Meet" src="https://img.shields.io/badge/Jitsi%20Meet-97979A?style=for-the-badge&logo=jitsi&logoColor=white">
 
 <br>
 
@@ -43,7 +59,7 @@ Live transcript and translation during the call. Summary, decisions and action i
 - [Industry problems it solves](#industry-problems-it-solves)
 - [Features](#features)
 - [Screenshots](#screenshots)
-- [How it works](#how-it-works): [workflow](#workflow-of-a-meeting), [voice processing](#voice-processing-step-by-step), [the AI layer](#the-ai-layer)
+- [How it works](#how-it-works): [in plain words](#in-plain-words), [under the hood](#under-the-hood), [workflow](#workflow-of-a-meeting), [voice processing](#voice-processing-step-by-step), [the AI layer](#the-ai-layer)
 - [Language packs](#language-packs)
 - [Privacy and security](#privacy-and-security)
 - [Getting started](#getting-started)
@@ -65,7 +81,16 @@ Live transcript and translation during the call. Summary, decisions and action i
 
 </div>
 
-A real client call recorded live on Windows: the client switches between English, Urdu and Hindi, Whysly transcribes and translates each line, suggests replies using the brief, answers a question about the meeting, and writes the notes PDF when the call ends. The narration then walks through the architecture. The other participants are synthesized voices played through the real system-audio and microphone paths.
+A real client call recorded live on Windows, with four people in four places:
+
+| Speaker | Where | Speaks | What Whysly does |
+|---|---|---|---|
+| Ayesha (client) | Lahore | English and **Urdu** | Translates the Urdu question about the March launch and suggests a reply |
+| Rohan (client) | Mumbai | **Hindi** | Translates the budget question; the reply uses the $40k from the brief |
+| Lukas (client) | Berlin | **German** | Translates the GDPR question; the reply uses the EU hosting from the brief |
+| You | | English | Labelled **You**, kept apart from the meeting audio |
+
+The client also says an email address, which is **masked** in the saved notes. When the call ends you see the notes with **risks** and a **follow-up email**, the PDF, and a five-step explanation of how it works. The other participants are synthesized voices played through the real system-audio and microphone paths.
 
 ## The problem
 
@@ -146,6 +171,16 @@ The hour after a meeting goes on recaps, emails and tickets, and the transcript 
     <td align="center"><sub>Ask the meeting: answered from the transcript, with the quote</sub></td>
     <td align="center"><sub>Language packs, installed from Settings</sub></td>
   </tr>
+  <tr>
+    <td><img src="site/public/shots/app-german-reply.png" alt="A German question about data protection translated into English, with a reply that uses the EU hosting from the brief"></td>
+    <td><img src="site/public/shots/app-notes.png" alt="Meeting notes with action items, risks and a follow-up email"></td>
+    <td><img src="site/public/shots/app-home.png" alt="Starting a meeting with a brief"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>German from Berlin, answered with the EU hosting from the brief</sub></td>
+    <td align="center"><sub>Notes as soon as the call ends: risks, follow-up email, masked data</sub></td>
+    <td align="center"><sub>The brief: your facts, used in every suggested reply</sub></td>
+  </tr>
 </table>
 
 ### Use cases
@@ -160,6 +195,22 @@ The hour after a meeting goes on recaps, emails and tickets, and the transcript 
 | **Stand-ups and reviews** | Action items with owners, captured without a note-taker. |
 
 ## How it works
+
+### In plain words
+
+| | Step | What happens |
+|:-:|---|---|
+| 1 | **Hears both sides** | The call audio is the other people, your microphone is you. They are captured separately, so every line knows who said it. |
+| 2 | **Finds the speech** | Silence is skipped. Speech is cut into sentences and each one is sent on its own. |
+| 3 | **Understands the language** | Google Gemini recognises the language and writes it in its own script. Language packs, installed in one click, teach it to tell close languages apart, like Urdu and Hindi. |
+| 4 | **Shows it live** | The words appear while the answer is still arriving: the original, a translation into your language, and a reply when you are asked something. |
+| 5 | **Writes the notes** | When the call ends, the whole conversation becomes a summary, action items, risks and a follow-up email. Sensitive numbers are masked, and everything is saved on your computer. |
+
+<p align="center">
+  <img src="docs/how-it-works.png" alt="How Whysly works in five steps: hears both sides, finds the speech, understands 13 languages, shows it live on your screen, writes the notes when the call ends. Private, reliable and open." width="100%">
+</p>
+
+### Under the hood
 
 <p align="center">
   <img src="docs/architecture.svg" alt="Whysly architecture: capture, voice activity detection, request builder, Gemini client, streaming parser, session and notes writer" width="100%">

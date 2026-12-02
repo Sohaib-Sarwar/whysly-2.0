@@ -25,7 +25,7 @@
     <div class="scroll">
       <h1>Set up Whysly</h1>
       <p class="lead">Live transcript and translation. Notes the moment the call ends.</p>
-      <div class="features">
+      <div class="card features">
         <div class="feature"><span data-icon="record_voice_over"></span><div><b>Who said what</b><span>Every line labelled They or You.</span></div></div>
         <div class="feature"><span data-icon="translate"></span><div><b>Any language in, yours out</b><span>Translated as people speak.</span></div></div>
         <div class="feature"><span data-icon="description"></span><div><b>Notes you can send</b><span>Summary, action items, risks, follow-up email.</span></div></div>
@@ -115,8 +115,8 @@
       </div>
 
       <h2 class="section-title">Gemini API keys</h2>
-      <div id="keyList"></div>
-      <div class="ask add-key">
+      <div id="keyList" class="group"></div>
+      <div class="inline-field">
         <input class="input" id="newKey" type="password" placeholder="Add another key" autocomplete="off" spellcheck="false">
         <button class="btn" id="addKey"><span data-icon="add"></span>Add</button>
       </div>
@@ -128,9 +128,10 @@
 
       <h2 class="section-title">Language packs</h2>
       <p class="hint lead">Install the languages your meetings use.</p>
-      <div id="packList" class="pack-list" aria-live="polite"><p class="hint">Loading language packs…</p></div>
+      <div id="packList" class="group" aria-live="polite"><p class="hint">Loading language packs…</p></div>
 
       <h2 class="section-title">Meeting</h2>
+      <div class="group">
       <div class="toggle-row">
         <div><b>Suggest replies</b><span>When you're asked a question.</span></div>
         <label class="switch"><input type="checkbox" id="optReplies"><i></i></label>
@@ -143,15 +144,16 @@
         <div><b>Mask sensitive data</b><span>Emails, phone, card and bank numbers in notes.</span></div>
         <label class="switch"><input type="checkbox" id="optRedact"><i></i></label>
       </div>
+      </div>
 
       <h2 class="section-title">Shortcuts</h2>
-      <table class="shortcuts">
-        <tr><td>Start, pause or resume</td><td><kbd>Ctrl Alt R</kbd></td></tr>
-        <tr><td>End meeting</td><td><kbd>Ctrl Alt E</kbd></td></tr>
-        <tr><td>Ask about the meeting</td><td><kbd>Ctrl Alt A</kbd></td></tr>
-        <tr><td>Copy suggested reply</td><td><kbd>Ctrl Alt C</kbd></td></tr>
-        <tr><td>Show or hide Whysly</td><td><kbd>Ctrl Alt H</kbd></td></tr>
-      </table>
+      <div class="group shortcuts">
+        <div class="s-row"><span>Start, pause or resume</span><kbd>Ctrl Alt R</kbd></div>
+        <div class="s-row"><span>End meeting</span><kbd>Ctrl Alt E</kbd></div>
+        <div class="s-row"><span>Ask about the meeting</span><kbd>Ctrl Alt A</kbd></div>
+        <div class="s-row"><span>Copy suggested reply</span><kbd>Ctrl Alt C</kbd></div>
+        <div class="s-row"><span>Show or hide Whysly</span><kbd>Ctrl Alt H</kbd></div>
+      </div>
 
       <h2 class="section-title">About</h2>
       <p class="hint flush">Audio is processed by Google Gemini. Notes stay on this PC. Get everyone's consent before transcribing.</p>

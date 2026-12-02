@@ -82,10 +82,10 @@ function notes({ targetLanguage, brief }) {
     '  "actionItems": [{ "owner": "You | They | a name", "task": "what to do", "due": "deadline as said, or empty" }],',
     '  "questions": [{ "line": number, "question": "question They asked", "answer": "what You answered, or \\"Not answered\\"" }],',
     '  "openQuestions": ["things still unresolved"],',
-    '  "risks": ["risks, blockers or dependencies that could delay what was agreed, each with why"],',
+    '  "risks": ["anything that could delay or endanger what was agreed: conditions (\\"as long as\\", \\"if\\"), dependencies, pending approvals, budget or compliance constraints. One sentence each, saying what could slip and why"],',
     '  "followUpEmail": { "subject": "short subject", "body": "a ready-to-send follow-up email from You to the other participants: thanks, recap of decisions, action items with owners and dates, next step. Under 160 words, no placeholders except a sign-off name" }',
     '}',
-    'Use empty arrays where nothing applies. Only include what is in the transcript. "line" refers to the numbered transcript line of the question.',
+    'Look carefully for risks: a commitment that depends on a condition is a risk. Use empty arrays where nothing applies. Only include what is in the transcript. "line" refers to the numbered transcript line of the question.',
     'Write the follow-up email in the language of the notes. Do not invent commitments, dates or numbers that were not said.',
     brief ? `\nMeeting brief:\n${brief}` : ''
   ].join('\n');

@@ -26,6 +26,8 @@ import {
   MdVpnKey,
 } from "react-icons/md";
 import { FaGithub } from "react-icons/fa6";
+import { PiMicrosoftTeamsLogoFill } from "react-icons/pi";
+import { SiDiscord, SiGooglemeet, SiGotomeeting, SiJitsi, SiSlack, SiTelegram, SiWebex, SiWhatsapp, SiZoom } from "react-icons/si";
 import LivePipeline from "./live-pipeline";
 import { DEMO_POSTER, DEMO_VIDEO, DOWNLOAD_URL, REPO_URL, faqs, languagePacks } from "@/lib/site";
 
@@ -65,6 +67,20 @@ const focus = (y: string) => ({ "--focus": y }) as CSSProperties;
 
 // The video is committed to public/demo; until it is, the section says so instead of showing an empty player.
 const hasDemo = fs.existsSync(path.join(process.cwd(), "public", DEMO_VIDEO));
+
+// Call apps shown in the "works with" strip. Whysly listens to Windows audio, so any app works; these are the common ones.
+const callApps = [
+  { name: "Google Meet", Icon: SiGooglemeet, color: "#00ac47" },
+  { name: "Microsoft Teams", Icon: PiMicrosoftTeamsLogoFill, color: "#7b83eb" },
+  { name: "Zoom", Icon: SiZoom, color: "#4a8cff" },
+  { name: "Slack huddles", Icon: SiSlack, color: "#e01e5a" },
+  { name: "Webex", Icon: SiWebex, color: "#00bceb" },
+  { name: "Discord", Icon: SiDiscord, color: "#5865f2" },
+  { name: "WhatsApp", Icon: SiWhatsapp, color: "#25d366" },
+  { name: "Telegram", Icon: SiTelegram, color: "#26a5e4" },
+  { name: "GoTo Meeting", Icon: SiGotomeeting, color: "#f68d2e" },
+  { name: "Jitsi Meet", Icon: SiJitsi, color: "#4a9be0" },
+];
 
 const features = [
   {
@@ -161,21 +177,28 @@ export default function Home() {
             <p className="hero-meta">Free and open source · Windows 10 and 11</p>
 
             <div className="scene" role="img" aria-label="The Whysly window during a call, next to the meeting notes PDF it wrote afterwards">
-              <Image className="shot-paper" src="/shots/notes-pdf.png" alt="" width={1191} height={1684} priority />
+              <Image className="shot-paper" src="/shots/notes-pdf.png" alt="" width={1191} height={1686} priority />
               <Image className="shot-panel" src="/shots/app-urdu-reply.png" alt="" {...SHOT} priority />
             </div>
           </div>
         </section>
 
-        <section className="works wrap" aria-label="Works with">
-          <p>Works with the call app you already use</p>
-          <ul>
-            <li>Google Meet</li>
-            <li>Microsoft Teams</li>
-            <li>Zoom</li>
-            <li>Slack huddles</li>
-            <li>Webex</li>
-          </ul>
+        <section className="works" aria-labelledby="works-title">
+          <p id="works-title" className="wrap">Works with the call app you already use, and any other that plays sound on Windows</p>
+          <div className="marquee">
+            <div className="marquee-track">
+              {[0, 1].map((copy) => (
+                <ul key={copy} className="marquee-list" aria-hidden={copy === 1 ? true : undefined}>
+                  {callApps.map(({ name, Icon, color }) => (
+                    <li key={name} style={{ "--brand": color } as CSSProperties}>
+                      <Icon aria-hidden="true" />
+                      {name}
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
         </section>
 
         <section className="section wrap" id="problem" aria-labelledby="problem-title">
@@ -195,7 +218,7 @@ export default function Home() {
 
         <section className="section wrap" id="demo" aria-labelledby="demo-title">
           <h2 id="demo-title" data-reveal>Watch a real meeting</h2>
-          <p className="intro" data-reveal>One client call in English, Urdu and Hindi. Narrated, start to finished notes.</p>
+          <p className="intro" data-reveal>One call, four people: Lahore, Mumbai, Berlin and you. English, Urdu, Hindi and German, start to finished notes.</p>
           {hasDemo ? (
             <figure className="video" data-reveal>
               <video controls preload="metadata" poster={DEMO_POSTER} width={1920} height={1080} playsInline>
@@ -253,7 +276,7 @@ export default function Home() {
               <p>Summary, decisions, owners, deadlines, risks and every question with its answer. Saved on your computer.</p>
             </div>
             <div className="feature-art art-violet" data-reveal="window">
-              <Image className="shot paper" src="/shots/notes-pdf.png" alt="Page one of the notes PDF with the meeting facts, summary, decisions, action items table and numbered questions and answers" width={1191} height={1684} sizes="(max-width: 820px) 90vw, 460px" />
+              <Image className="shot paper" src="/shots/notes-pdf.png" alt="Page one of the notes PDF with the meeting facts, summary, decisions, action items table and numbered questions and answers" width={1191} height={1686} sizes="(max-width: 820px) 90vw, 460px" />
             </div>
           </article>
 
