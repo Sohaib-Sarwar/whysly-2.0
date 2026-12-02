@@ -46,6 +46,10 @@ export const faqs = [
     a: "From your computer straight to Google under your key. No Whysly server, no account. Notes stay on your computer and keys are encrypted.",
   },
   {
+    q: "What happens to card numbers or emails said in a call?",
+    a: "They are masked in the saved notes, transcript and follow-up email: emails, phone numbers, card numbers (Luhn-checked) and IBANs. On by default; switch it off in Settings.",
+  },
+  {
     q: "Is it okay to use in my meeting?",
     a: "Ask first. Recording people without consent is illegal in some places. Use Whysly where everyone has agreed.",
   },

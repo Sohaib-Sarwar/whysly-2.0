@@ -7,7 +7,8 @@ const NAMES = [
   'mic', 'mic_off', 'pause', 'play_arrow', 'stop', 'settings', 'remove', 'close', 'light_mode', 'dark_mode',
   'content_copy', 'check', 'send', 'description', 'folder_open', 'translate', 'key', 'delete', 'shield',
   'graphic_eq', 'add', 'arrow_back', 'open_in_new', 'info', 'error', 'forum', 'keyboard', 'hearing',
-  'language', 'task_alt', 'record_voice_over', 'lightbulb', 'visibility_off', 'headset_mic', 'replay'
+  'language', 'task_alt', 'record_voice_over', 'lightbulb', 'visibility_off', 'headset_mic', 'replay',
+  'table_view', 'mail', 'warning_amber'
 ];
 
 const dir = path.join(__dirname, '..', 'node_modules', '@material-design-icons', 'svg', 'round');

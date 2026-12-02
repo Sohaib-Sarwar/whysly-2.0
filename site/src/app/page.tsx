@@ -14,6 +14,10 @@ import {
   MdHistory,
   MdLanguage,
   MdLock,
+  MdMail,
+  MdShield,
+  MdTableView,
+  MdWarningAmber,
   MdPublic,
   MdQuestionAnswer,
   MdTaskAlt,
@@ -92,6 +96,33 @@ const features = [
   },
 ];
 
+const solves = [
+  {
+    icon: MdMail,
+    who: "Sales and client services",
+    title: "Follow-up email, already written",
+    text: "Thanks, decisions, who does what by when. Copy it and send it before the client has closed the tab.",
+  },
+  {
+    icon: MdWarningAmber,
+    who: "Project delivery and agencies",
+    title: "Risks, caught on the call",
+    text: "Every blocker or dependency that could slip a date gets its own section, with the reason it was raised.",
+  },
+  {
+    icon: MdShield,
+    who: "Finance, healthcare and legal",
+    title: "Sensitive data, masked",
+    text: "Emails, phone, card and bank numbers are masked before notes are saved. On by default. Notes never leave your PC.",
+  },
+  {
+    icon: MdTableView,
+    who: "Operations and PMOs",
+    title: "Tasks straight into your tracker",
+    text: "Action items as CSV, ready for Jira, Asana, Trello or Excel. Owner and due date included.",
+  },
+];
+
 export default function Home() {
   return (
     <>
@@ -104,6 +135,7 @@ export default function Home() {
           <nav className="nav-links" aria-label="Main">
             <a href="#demo">Demo</a>
             <a href="#features">Features</a>
+            <a href="#after">After the call</a>
             <a href="#uses">Use cases</a>
             <a href="#how">How it works</a>
             <a href="#faq">FAQ</a>
@@ -148,12 +180,16 @@ export default function Home() {
 
         <section className="section wrap" id="problem" aria-labelledby="problem-title">
           <h2 id="problem-title" data-reveal>Meetings create work. Most of it is lost.</h2>
-          <div className="pains" data-reveal="stagger">
-            <div><h3>Decisions fade</h3><p>A week later, nobody agrees who owns what.</p></div>
-            <div><h3>You can&apos;t be everywhere</h3><p>Two calls at once. Whatever you miss is gone.</p></div>
-            <div><h3>Language splits the room</h3><p>One switch of language and half the room is lost.</p></div>
-            <div><h3>Every call costs another hour</h3><p>Notes, recaps and follow-ups, all by hand.</p></div>
+          <div className="pains stats" data-reveal="stagger">
+            <div><b>55%</b><p>of workers say next steps are unclear when a meeting ends.</p></div>
+            <div><b>56%</b><p>find it hard to summarise what a meeting was about.</p></div>
+            <div><b>78%</b><p>say meetings stop them getting their own work done.</p></div>
+            <div><b>1 switch</b><p>of language, and half the room is lost.</p></div>
           </div>
+          <p className="source" data-reveal>
+            Sources: <a href="https://www.microsoft.com/en-us/worklab/work-trend-index/will-ai-fix-work">Microsoft Work Trend Index 2023</a> (31,000 workers, 31 markets),{" "}
+            <a href="https://fortune.com/2024/03/21/meetings-productivity-ineffective-atlassian-report/">Atlassian State of Teams 2024</a> (5,000 knowledge workers).
+          </p>
           <p className="answer-line" data-reveal>Whysly writes it all down. Live, in your language.</p>
         </section>
 
@@ -189,7 +225,7 @@ export default function Home() {
             </div>
             <div className="step">
               <h3>Get the notes</h3>
-              <p>Press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>E</kbd>. Summary, decisions and action items, as PDF and Markdown.</p>
+              <p>Press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>E</kbd>. Summary, action items, risks and a follow-up email.</p>
             </div>
           </div>
         </section>
@@ -214,7 +250,7 @@ export default function Home() {
             <div data-reveal>
               <span className="feature-icon"><MdTaskAlt aria-hidden /></span>
               <h3>Notes, written before you hang up.</h3>
-              <p>Summary, decisions, owners, deadlines and every question with its answer. Saved on your computer.</p>
+              <p>Summary, decisions, owners, deadlines, risks and every question with its answer. Saved on your computer.</p>
             </div>
             <div className="feature-art art-violet" data-reveal="window">
               <Image className="shot paper" src="/shots/notes-pdf.png" alt="Page one of the notes PDF with the meeting facts, summary, decisions, action items table and numbered questions and answers" width={1191} height={1684} sizes="(max-width: 820px) 90vw, 460px" />
@@ -226,6 +262,21 @@ export default function Home() {
             <div><MdBolt aria-hidden /><h4>Never stalls</h4><p>Five keys, three models, hedged requests.</p></div>
             <div><MdVisibilityOff aria-hidden /><h4>Hidden on screen share</h4><p>You see it. Your audience doesn&apos;t.</p></div>
             <div><MdLanguage aria-hidden /><h4>Ten note languages</h4><p>Get the notes in the language you read best.</p></div>
+          </div>
+        </section>
+
+        <section className="section wrap" id="after" aria-labelledby="after-title">
+          <h2 id="after-title" data-reveal>The work after the call, done.</h2>
+          <p className="intro" data-reveal>The hour after a meeting goes on recaps, emails and tickets. Whysly hands you all three.</p>
+          <div className="solves" data-reveal="stagger">
+            {solves.map((x) => (
+              <div key={x.title}>
+                <span className="solve-icon"><x.icon aria-hidden /></span>
+                <span className="who">{x.who}</span>
+                <h3>{x.title}</h3>
+                <p>{x.text}</p>
+              </div>
+            ))}
           </div>
         </section>
 

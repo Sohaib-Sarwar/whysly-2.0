@@ -50,6 +50,8 @@ const NOTES = {
   summary: "Kickoff for the Northwind delivery app: version one launches in March if the scope is frozen this week.",
   decisions: ["Launch the first version by March", "Keep the budget at $40,000", "Defer online payments to phase two"],
   action: { task: "Send the project plan and cost breakdown", owner: "You", due: "Friday" },
+  risk: "Launch slips if the scope is not frozen this week",
+  email: "Kickoff recap: March launch, plan by Friday",
 };
 
 function rawFor(index: number): string {
@@ -58,8 +60,10 @@ function rawFor(index: number): string {
       "> request · Gemini · JSON mode · full transcript",
       `{"summary": "${NOTES.summary}",`,
       ` "decisions": [${NOTES.decisions.map((d) => `"${d}"`).join(", ")}],`,
-      ` "actionItems": [{"task": "${NOTES.action.task}", "owner": "${NOTES.action.owner}", "due": "${NOTES.action.due}"}]}`,
-      "✓ JSON valid · saved PDF and Markdown to Documents\\Whysly",
+      ` "actionItems": [{"task": "${NOTES.action.task}", "owner": "${NOTES.action.owner}", "due": "${NOTES.action.due}"}],`,
+      ` "risks": ["${NOTES.risk}"],`,
+      ` "followUpEmail": {"subject": "${NOTES.email}", "body": "…"}}`,
+      "✓ JSON valid · emails masked · saved PDF, Markdown and tasks CSV to Documents\\Whysly",
     ].join("\n");
   }
   const t = TURNS[index];
@@ -264,9 +268,11 @@ export default function LivePipeline() {
           <div className="live-panel-head">{isNotes ? "Meeting notes" : "Whysly live feed"}</div>
           {isNotes ? (
             <div className="live-notes">
-              <div className={notesProgress > 0.3 ? "in" : ""}><h5>Summary</h5><p>{NOTES.summary}</p></div>
-              <div className={notesProgress > 0.6 ? "in" : ""}><h5>Decisions</h5><ul>{NOTES.decisions.map((d) => <li key={d}>{d}</li>)}</ul></div>
-              <div className={notesProgress > 0.85 ? "in" : ""}><h5>Action item</h5><p>{NOTES.action.task} · <b>{NOTES.action.owner}</b> · {NOTES.action.due}</p></div>
+              <div className={notesProgress > 0.25 ? "in" : ""}><h5>Summary</h5><p>{NOTES.summary}</p></div>
+              <div className={notesProgress > 0.5 ? "in" : ""}><h5>Decisions</h5><ul>{NOTES.decisions.map((d) => <li key={d}>{d}</li>)}</ul></div>
+              <div className={notesProgress > 0.75 ? "in" : ""}><h5>Action item</h5><p>{NOTES.action.task} · <b>{NOTES.action.owner}</b> · {NOTES.action.due}</p></div>
+              <div className={notesProgress > 0.88 ? "in" : ""}><h5>Risk</h5><p>{NOTES.risk}</p></div>
+              <div className={notesProgress > 0.97 ? "in" : ""}><h5>Follow-up email</h5><p>{NOTES.email}</p></div>
             </div>
           ) : (
             <div className="live-lines">

@@ -203,8 +203,28 @@
       parts.push('<h2>Questions asked</h2><ul>' + report.questions.map((q) =>
         `<li><b>${esc(q.question)}</b><br><span class="answer">${esc(q.answer || 'Not answered')}</span></li>`).join('') + '</ul>');
     }
+    if (report.risks && report.risks.length) parts.push('<h2>Risks and blockers</h2>', `<ul class="risks">${report.risks.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`);
     if (report.openQuestions.length) parts.push('<h2>Still open</h2>', list(report.openQuestions));
+    if (report.followUpEmail) {
+      parts.push(`<div class="email-head"><h2>Follow-up email</h2><button class="btn" id="copyEmail"><span data-icon="mail"></span>Copy</button></div>`,
+        `<div class="email"><p class="subj">${esc(report.followUpEmail.subject)}</p><p class="body">${esc(report.followUpEmail.body)}</p></div>`);
+    }
     $('notesBody').innerHTML = parts.join('');
+    Icons.hydrate($('notesBody'));
+    const copy = $('copyEmail');
+    if (copy) {
+      copy.onclick = async () => {
+        await api.app.copy(`Subject: ${report.followUpEmail.subject}
+
+${report.followUpEmail.body}`);
+        notice({ level: 'info', message: 'Email copied.' });
+      };
+    }
+    const saved = ['PDF', 'Markdown'].concat(report.csvPath ? ['CSV'] : []).join(', ');
+    $('notesSavedText').textContent = report.redactions
+      ? `Saved (${saved}). ${report.redactions} sensitive value${report.redactions === 1 ? '' : 's'} masked.`
+      : `Saved to Documents\Whysly (${saved}).`;
+    $('openCsv').hidden = !report.csvPath;
     show('notes');
   }
 
@@ -217,6 +237,7 @@
     Icons.hydrate($('keyList'));
     $('optReplies').checked = !!settings.suggestReplies;
     $('optPrivacy').checked = !!settings.hideFromScreenShare;
+    $('optRedact').checked = settings.redactNotes !== false;
     renderPacks();
   }
 
@@ -331,6 +352,7 @@
     });
     $('openPdf').onclick = () => notes && api.notes.open(notes.pdfPath, 'open');
     $('openFolder').onclick = () => notes && api.notes.open(notes.pdfPath, 'folder');
+    $('openCsv').onclick = () => notes && notes.csvPath && api.notes.open(notes.csvPath, 'open');
     $('newMeeting').onclick = () => show('home');
 
     $('addKey').onclick = async () => {
@@ -362,6 +384,7 @@
     };
     $('optReplies').onchange = async (e) => { settings = await api.settings.update({ suggestReplies: e.target.checked }); };
     $('optPrivacy').onchange = async (e) => { settings = await api.settings.update({ hideFromScreenShare: e.target.checked }); };
+    $('optRedact').onchange = async (e) => { settings = await api.settings.update({ redactNotes: e.target.checked }); };
 
     api.meeting.onState(({ state: next }) => onState(next));
     api.meeting.onLine(renderLine);

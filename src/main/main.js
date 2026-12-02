@@ -10,6 +10,7 @@ const { LanguagePacks } = require('./language-packs');
 const { GeminiClient } = require('../ai/gemini');
 const { MeetingPipeline } = require('../meeting/pipeline');
 const notes = require('../meeting/notes');
+const { redactReport } = require('../meeting/redact');
 
 app.setName('Whysly');
 if (process.platform === 'win32') app.setAppUserModelId('com.whysly.app');
@@ -169,7 +170,8 @@ async function endMeeting() {
     return null;
   }
   try {
-    const report = await notes.writeNotes({ session: finished, gemini });
+    let report = await notes.writeNotes({ session: finished, gemini });
+    if (settings.get('redactNotes') !== false) report = redactReport(report).report;
     const files = await notes.savePdfAndMarkdown(report, notesDir(), BrowserWindow);
     lastNotes = { ...report, ...files };
     send('notes:ready', lastNotes);
@@ -315,7 +317,7 @@ function registerIpc() {
   });
   ipcMain.handle('notes:open', (_e, { file, how }) => {
     const resolved = path.resolve(String(file || ''));
-    if (!resolved.startsWith(notesDir() + path.sep) || !/\.(pdf|md)$/i.test(resolved)) return false;
+    if (!resolved.startsWith(notesDir() + path.sep) || !/\.(pdf|md|csv)$/i.test(resolved)) return false;
     if (how === 'folder') shell.showItemInFolder(resolved);
     else shell.openPath(resolved);
     return true;

@@ -43,7 +43,11 @@ function parseNotes(raw) {
     decisions: arr(json.decisions).map(str).filter(Boolean),
     actionItems: arr(json.actionItems).map((a) => ({ owner: str(a && a.owner), task: str(a && a.task), due: str(a && a.due) })).filter((a) => a.task),
     questions: arr(json.questions).map((q) => ({ line: Number(q && q.line) || 0, question: str(q && q.question), answer: str(q && q.answer) })).filter((q) => q.question),
-    openQuestions: arr(json.openQuestions).map(str).filter(Boolean)
+    openQuestions: arr(json.openQuestions).map(str).filter(Boolean),
+    risks: arr(json.risks).map(str).filter(Boolean),
+    followUpEmail: json.followUpEmail && str(json.followUpEmail.body)
+      ? { subject: str(json.followUpEmail.subject) || 'Follow-up', body: str(json.followUpEmail.body) }
+      : null
   };
 }
 
@@ -63,6 +67,9 @@ function buildReport(session, lines, notes, error) {
     actionItems: n.actionItems || [],
     questions: n.questions || [],
     openQuestions: n.openQuestions || [],
+    risks: n.risks || [],
+    followUpEmail: n.followUpEmail || null,
+    redactions: 0,
     error,
     lines: lines.map((l) => ({
       time: clock(l.at),
@@ -116,6 +123,7 @@ function toHtml(r, { logo = logoDataUri() } = {}) {
   const counts = [
     plural(r.decisions.length, 'decision', 'decisions'),
     plural(r.actionItems.length, 'action item', 'action items'),
+    ...(r.risks.length ? [plural(r.risks.length, 'risk', 'risks')] : []),
     plural(r.questions.length, 'question', 'questions'),
     plural(r.lines.length, 'line transcribed', 'lines transcribed')
   ];
@@ -174,6 +182,11 @@ function toHtml(r, { logo = logoDataUri() } = {}) {
   .q { font-weight: 600; }
   .a { margin-top: 3px; color: var(--muted); }
   .a.none { font-style: italic; color: var(--faint); }
+  .bullets.risk li::before { background: #c2410c; border-radius: 1px; }
+  .email { padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; break-inside: avoid; }
+  .email .subj { font-weight: 600; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .email .body { white-space: pre-wrap; color: var(--ink); }
+  .redacted { margin-top: 14px; color: var(--muted); font-size: 8.5pt; }
   .note { margin-top: 18px; padding: 10px 12px; background: #fdf3e7; border-radius: 6px; color: #7a4a10; }
   .transcript td { padding: 7px 10px 7px 0; border-top: 1px solid var(--line); }
   .transcript tr:first-child td { border-top: 0; }
@@ -200,7 +213,10 @@ function toHtml(r, { logo = logoDataUri() } = {}) {
   ${actions}
   ${r.keyPoints.length ? section('What was discussed', list(r.keyPoints)) : ''}
   ${questions}
+  ${r.risks.length ? section('Risks and blockers', `<ul class="bullets risk">${r.risks.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`) : ''}
   ${r.openQuestions.length ? section('Still open', list(r.openQuestions)) : ''}
+  ${r.followUpEmail ? section('Follow-up email', `<div class="email"><p class="subj">Subject: ${esc(r.followUpEmail.subject)}</p><p class="body">${esc(r.followUpEmail.body)}</p></div>`) : ''}
+  ${r.redactions ? `<p class="redacted">${r.redactions} sensitive value${r.redactions === 1 ? ' was' : 's were'} masked (email addresses, phone, card and bank numbers).</p>` : ''}
   ${r.error ? `<p class="note">The summary couldn't be written (${esc(r.error)}). The full transcript is below.</p>` : ''}
   ${section('Transcript', `<table class="transcript">${rows}</table>`)}
   <p class="end">${img('logo')}<span>Written by Whysly from the meeting audio. Transcription, translation and notes are by Google Gemini and can contain mistakes, so check anything important.</span></p>
@@ -223,7 +239,10 @@ function toMarkdown(r) {
     r.questions.forEach((q, i) => out.push(`${i + 1}. **${q.question}**`, `   ${q.answer || 'Not answered'}`));
     out.push('');
   }
+  bullets('Risks and blockers', r.risks);
   bullets('Still open', r.openQuestions);
+  if (r.followUpEmail) out.push('## Follow-up email', '', `**Subject:** ${r.followUpEmail.subject}`, '', r.followUpEmail.body, '');
+  if (r.redactions) out.push(`_${r.redactions} sensitive value${r.redactions === 1 ? ' was' : 's were'} masked._`, '');
   if (r.error) out.push(`_The summary couldn't be written (${r.error})._`, '');
   out.push('## Transcript', '');
   r.lines.forEach((l) => {
@@ -239,6 +258,8 @@ async function savePdfAndMarkdown(report, dir, BrowserWindow) {
   const safeTitle = report.title.replace(/[\\/:*?"<>|]+/g, '').slice(0, 60).trim() || 'Meeting notes';
   const base = path.join(dir, `${stamp} ${safeTitle}`);
   fs.writeFileSync(`${base}.md`, toMarkdown(report), 'utf8');
+  const csvPath = report.actionItems.length ? `${base} action items.csv` : '';
+  if (csvPath) fs.writeFileSync(csvPath, toCsv(report), 'utf8');
 
   const win = new BrowserWindow({ show: false, webPreferences: { javascript: false } });
   try {
@@ -255,7 +276,19 @@ async function savePdfAndMarkdown(report, dir, BrowserWindow) {
   } finally {
     if (!win.isDestroyed()) win.destroy();
   }
-  return { pdfPath: `${base}.pdf`, mdPath: `${base}.md` };
+  return { pdfPath: `${base}.pdf`, mdPath: `${base}.md`, csvPath };
+}
+
+/** Action items as CSV (with a BOM so Excel reads Urdu, Hindi and Arabic correctly), ready for Jira, Asana, Trello or a sheet. */
+function toCsv(r) {
+  const q = (v) => {
+    const s = String(v == null ? '' : v).replace(/\r?\n/g, ' ');
+    const safe = /^[=+\-@]/.test(s) ? `'${s}` : s; // no formulas when opened in a spreadsheet
+    return /[",]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+  };
+  const date = `${r.startedAt.getFullYear()}-${pad(r.startedAt.getMonth() + 1)}-${pad(r.startedAt.getDate())}`;
+  const rows = [['Task', 'Owner', 'Due', 'Meeting', 'Date'], ...r.actionItems.map((a) => [a.task, a.owner, a.due, r.title, date])];
+  return '﻿' + rows.map((row) => row.map(q).join(',')).join('\r\n') + '\r\n';
 }
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -264,4 +297,4 @@ const day = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', mon
 const cell = (s) => String(s || '').replace(/\|/g, '/').replace(/\n/g, ' ');
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-module.exports = { writeNotes, parseNotes, buildReport, toHtml, languagesHeard, toMarkdown, savePdfAndMarkdown };
+module.exports = { writeNotes, parseNotes, buildReport, toHtml, languagesHeard, toMarkdown, toCsv, savePdfAndMarkdown };

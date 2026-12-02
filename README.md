@@ -40,6 +40,7 @@ Live transcript and translation during the call. Summary, decisions and action i
 - [Demo](#demo)
 - [The problem](#the-problem)
 - [How Whysly solves it](#how-whysly-solves-it)
+- [Industry problems it solves](#industry-problems-it-solves)
 - [Features](#features)
 - [Screenshots](#screenshots)
 - [How it works](#how-it-works): [workflow](#workflow-of-a-meeting), [voice processing](#voice-processing-step-by-step), [the AI layer](#the-ai-layer)
@@ -70,6 +71,14 @@ A real client call recorded live on Windows: the client switches between English
 
 Every meeting creates work: decisions, deadlines, promises to send something by Friday. Most of it is lost.
 
+| | |
+|---|---|
+| **55%** | of workers say next steps are unclear at the end of a meeting |
+| **56%** | find it hard to summarise what a meeting was about |
+| **78%** | say the number of meetings stops them getting their own work done |
+
+<sub>Sources: <a href="https://www.microsoft.com/en-us/worklab/work-trend-index/will-ai-fix-work">Microsoft Work Trend Index 2023</a> (31,000 workers in 31 markets); <a href="https://fortune.com/2024/03/21/meetings-productivity-ineffective-atlassian-report/">Atlassian State of Teams 2024</a> (5,000 knowledge workers).</sub>
+
 - **Decisions fade.** A week later, nobody agrees on what was decided or who owns the next step.
 - **You can't be everywhere.** Back-to-back calls and clashing meetings mean whatever you miss is gone.
 - **Language splits the room.** When a client or colleague switches to their own language, half the room loses the thread.
@@ -85,9 +94,28 @@ Whysly is a Windows desktop app that sits next to the call app you already use (
 | **Translate** other languages into yours, keeping the original script | **Decisions** that were made |
 | **Suggest one sentence to say** when you are asked a question, using your brief | **Action items** with owners and deadlines |
 | **Answer questions about the meeting** ("what did they ask me to send?") | Every **question with the answer given** |
-| | The full **translated transcript**, as **PDF and Markdown** |
+| | **Risks and blockers** that could slip a date |
+| | A **follow-up email**, ready to copy and send |
+| | Action items as a **CSV** for Jira, Asana, Trello or Excel |
+| | The full **translated transcript**, as **PDF and Markdown**, with sensitive data **masked** |
 
 You can leave Whysly documenting a meeting you can only half attend, and read the notes afterwards.
+
+## Industry problems it solves
+
+The hour after a meeting goes on recaps, emails and tickets, and the transcript left behind can hold data nobody meant to store. Whysly closes both gaps.
+
+| Problem | Who has it | What Whysly does |
+|---|---|---|
+| Follow-ups go out late or never, and deals cool off | Sales, account management, client services | Writes a **follow-up email** from the meeting: thanks, decisions, who does what by when. One click copies it. |
+| Delivery risks are mentioned once and forgotten | Project delivery, agencies, consultancies | Pulls every **risk, blocker and dependency** into its own section, with why it was raised. |
+| Transcripts store card numbers, phone numbers and emails | Finance, healthcare, legal, any team under GDPR | **Masks** emails, phone numbers, card numbers (Luhn-checked) and IBANs (mod-97 checked) before notes are saved. On by default, and notes never leave the computer. |
+| Action items are retyped into the tracker by hand | Operations, PMOs, engineering managers | Exports action items as a **CSV** (Task, Owner, Due, Meeting, Date) that Jira, Asana, Trello and Excel import directly. Formula injection is neutralised. |
+| Half the room loses the thread when someone switches language | Cross-border and South Asian teams | Transcribes **13 languages** in their own script and translates them live. |
+| You can't attend every call | Anyone with clashing meetings | Leave Whysly documenting the call; read the summary and what was asked of you afterwards. |
+
+> [!NOTE]
+> Masking runs on the device with checksums, not by asking the model. Dates, times and amounts are left alone, and masking never depends on the model remembering to do it. See [`src/meeting/redact.js`](src/meeting/redact.js) and its tests.
 
 ## Features
 
@@ -96,7 +124,10 @@ You can leave Whysly documenting a meeting you can only half attend, and read th
 - **Language packs**: install the languages you expect from Settings. 13 packs ship today; adding one is a single JSON file.
 - **Suggested replies**: when the other side asks something, a one-sentence answer appears with the facts behind it from the meeting and your brief. Greetings and small talk are ignored.
 - **Ask the meeting**: free-form questions answered from the transcript, quoting who said it. It can draft the follow-up email.
-- **Meeting notes**: summary, decisions, action items, Q&A and transcript, rendered locally to an A4 PDF and Markdown in `Documents\Whysly`.
+- **Meeting notes**: summary, decisions, action items, risks, Q&A and transcript, rendered locally to an A4 PDF and Markdown in `Documents\Whysly`.
+- **Follow-up email**: a ready-to-send recap email written from the meeting, in the notes and one click away in the app.
+- **Sensitive-data masking**: emails, phone, card and bank numbers are masked in everything that is saved. On by default.
+- **Tasks CSV**: action items exported for Jira, Asana, Trello or Excel, with a BOM so Urdu, Hindi and Arabic open correctly.
 - **Notes in ten languages**: English, Urdu, Hindi, Arabic, Spanish, French, German, Portuguese, Turkish, Chinese.
 - **Hidden from screen share**: like presenter notes, you see Whysly and people watching your shared screen don't (can be turned off).
 - **Resilient by design**: up to five API keys with automatic rotation, fallback across models, hedged requests and a stall timeout.
@@ -123,7 +154,8 @@ You can leave Whysly documenting a meeting you can only half attend, and read th
 |---|---|
 | **Meetings you can't fully attend** | Leave it listening; read the summary, decisions and what was asked of you afterwards. |
 | **A record of every meeting** | A dated PDF with decisions, owners and deadlines for every call. |
-| **Client and sales calls** | Answer with your real numbers from the brief; never miss a request. |
+| **Client and sales calls** | Answer with your real numbers from the brief; send the follow-up email before the client closes the tab. |
+| **Regulated teams** | Card, bank, phone numbers and emails are masked before anything is saved. |
 | **Cross-border teams** | Everyone speaks the language they think in; you read yours. |
 | **Stand-ups and reviews** | Action items with owners, captured without a note-taker. |
 
@@ -226,7 +258,8 @@ sequenceDiagram
 | **Latency** | One streamed request returns transcript, translation and reply together; minimal thinking for live turns; the UI renders each field as soon as its line completes. |
 | **Rate limits** | A key pool of up to five keys classifies errors (rate limit, auth, overload) and rotates keys automatically ([`src/ai/key-pool.js`](src/ai/key-pool.js)). |
 | **Availability** | Fallback across three models in order; if no response has started after **3.5 s** a duplicate (hedged) request races the first and the loser is cancelled; after **15 s** with no answer, the next model is tried. |
-| **Structured output** | Notes are requested as JSON and validated before rendering, so a malformed answer can never produce a broken PDF. |
+| **Structured output** | Notes are requested as JSON (summary, decisions, action items, risks, follow-up email) and validated before rendering, so a malformed answer can never produce a broken PDF. |
+| **Data minimisation** | Saved notes pass through a deterministic redactor (regex plus Luhn and IBAN mod-97 checksums) before they touch the disk. |
 | **Language accuracy** | Language packs tell the model which languages to expect, which script to write and how to tell close languages apart (Urdu vs Hindi, Shahmukhi vs Gurmukhi Punjabi). |
 
 ## Language packs
@@ -264,7 +297,7 @@ Packs are data that ends up in a prompt, so the app only keeps known, bounded fi
 - **No Whysly server and no account.** Speech segments go from your computer straight to the Google Gemini API under your own key.
 - **Only speech is sent.** Voice activity detection drops silence and background audio before anything leaves the computer.
 - **Keys are encrypted** with Electron `safeStorage` (Windows DPAPI) and only decrypted in memory when a request is made. They are never logged.
-- **Notes stay local** in `Documents\Whysly`.
+- **Notes stay local** in `Documents\Whysly`, with emails, phone, card and bank numbers masked by default.
 - **Sandboxed UI**: the renderer runs with context isolation and a strict Content Security Policy; all network and file access happens in the main process.
 
 > [!IMPORTANT]
@@ -333,7 +366,7 @@ Pushing a `v*` tag runs [`release.yml`](.github/workflows/release.yml): install,
 ```text
 src/
   main/        Electron main process: windows, tray, shortcuts, IPC, settings, language packs, logger
-  meeting/     segmenter (VAD), pipeline (queue + parallel requests), session, utterance parser, notes
+  meeting/     segmenter (VAD), pipeline (queue + parallel requests), session, utterance parser, notes (PDF, Markdown, CSV), redaction
   ai/          Gemini client (streaming, fallback, hedging), key pool, prompts
   renderer/    sandboxed UI: live feed, reply card, settings, audio capture
   preload.js   the only bridge between UI and main process
@@ -350,6 +383,9 @@ docs/            architecture diagram
 - [x] Suggested replies grounded in a meeting brief
 - [x] Ask questions about the meeting while it runs
 - [x] Meeting notes as PDF and Markdown
+- [x] Follow-up email, risks and blockers in every set of notes
+- [x] Sensitive-data masking (emails, phone, card and bank numbers)
+- [x] Action items as CSV for Jira, Asana, Trello and Excel
 - [x] Language packs installed from GitHub
 - [x] Key rotation, model fallback and hedged requests
 - [x] Automated tests, CI and release builds

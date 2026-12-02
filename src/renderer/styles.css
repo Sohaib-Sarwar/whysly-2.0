@@ -295,6 +295,13 @@ textarea.input { resize: none; min-height: 76px; line-height: 1.45; }
 .notes td { padding: 6px 6px 6px 0; border-top: 1px solid var(--line); vertical-align: top; }
 .notes td.owner { font-weight: 600; width: 70px; }
 .notes td.due { color: var(--text-2); width: 90px; }
+.notes .risks li::marker { color: #ff9f0a; }
+.notes .email-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 18px; }
+.notes .email-head h2 { margin: 0; }
+.notes .email-head .btn { padding: 4px 10px; font-size: 12px; }
+.notes .email { margin-top: 8px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font-size: 13px; }
+.notes .email .subj { font-weight: 600; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
+.notes .email .body { white-space: pre-wrap; color: var(--text-2); }
 .saved { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
 .saved .icon { color: var(--ok); }
 

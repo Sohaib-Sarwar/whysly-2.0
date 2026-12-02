@@ -11,6 +11,7 @@ const DEFAULTS = {
   audioMode: 'both', // 'both' (meeting audio + my mic) | 'meeting' (meeting audio only)
   hideFromScreenShare: true,
   suggestReplies: true,
+  redactNotes: true, // mask emails, phone, card and bank numbers in saved notes
   brief: '',
   bounds: null
 };
@@ -78,7 +79,7 @@ class SettingsStore {
   }
 
   update(patch) {
-    const allowed = ['theme', 'targetLanguage', 'audioMode', 'hideFromScreenShare', 'suggestReplies', 'brief', 'bounds'];
+    const allowed = ['theme', 'targetLanguage', 'audioMode', 'hideFromScreenShare', 'suggestReplies', 'redactNotes', 'brief', 'bounds'];
     for (const name of allowed) {
       if (patch[name] === undefined) continue;
       if (name === 'targetLanguage' && !LANGUAGES.includes(patch[name])) continue;
