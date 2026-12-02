@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whysly: live meeting transcription, translation and notes for Windows</title>
+<meta name="description" content="Whysly is a free, open-source Windows app that transcribes both sides of your calls, translates them, suggests replies when you are asked a question, and writes the meeting notes as a PDF.">
+<meta name="theme-color" content="#16141f">
+<link rel="icon" type="image/png" href="media/logo.png">
+<meta property="og:title" content="Whysly: understand every meeting, in every language">
+<meta property="og:description" content="Live transcription of both sides of a call, translation, suggested replies and meeting notes. Free and open source for Windows.">
+<meta property="og:image" content="https://whysly.vercel.app/media/app-urdu-reply.png">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#main" aria-label="Whysly home">
+      <img src="media/logo.png" width="28" height="28" alt="">
+      <span>Whysly</span>
+    </a>
+    <nav aria-label="Sections">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="sr">Menu</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <ul id="nav-links">
+        <li><a href="#meeting">In a meeting</a></li>
+        <li><a href="#languages">Languages</a></li>
+        <li><a href="#architecture">How it works</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="https://github.com/Sohaib-Sarwar/whysly-2.0">Source on GitHub</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary top-cta" href="#download">Download</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Understand every meeting, in every language.</h1>
+        <p class="lede">Whysly is a Windows app that listens to your calls, writes down both sides of the conversation, translates what you don't speak, suggests an answer when someone asks you a question, and writes the meeting notes when you hang up.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/Sohaib-Sarwar/whysly-2.0/releases/latest/download/Whysly-Setup.exe">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download for Windows
+          </a>
+          <a class="btn btn-quiet" href="#meeting">See it in a meeting</a>
+        </div>
+        <p class="fine">Free and open source under the MIT licence. Works with Zoom, Teams, Meet or any call app, and with your own Google Gemini API key.</p>
+      </div>
+      <figure class="hero-shot">
+        <img src="media/app-urdu-reply.png" width="684" height="1036" fetchpriority="high" alt="Whysly during a call: an Urdu question is shown in English with the Urdu original underneath, and a suggested reply card below it.">
+        <figcaption>A client asks in Urdu. Whysly shows it in English, keeps the original, and suggests a reply.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="problem" aria-labelledby="problem-title">
+    <div class="wrap narrow">
+      <h2 id="problem-title">The problem it solves</h2>
+      <p>Calls with clients and colleagues often switch between languages, and the person running the call is also the one expected to answer questions on the spot and send a written summary afterwards. Notes taken by hand miss details; recording tools that join as a bot need everyone's calendar and leave you with a transcript to read later, not help during the call.</p>
+      <p>Whysly runs on your own computer, next to whatever call app you already use. It gives you the conversation as text while it happens, in your language, and does the write-up for you at the end.</p>
+    </div>
+  </section>
+
+  <section id="meeting" class="meeting" aria-labelledby="meeting-title">
+    <div class="wrap">
+      <h2 id="meeting-title">What it does during a meeting</h2>
+      <p class="section-lede">Every screenshot below is from a real recorded run of the app. The client voices in the demo were generated so it could be shared publicly; Whysly heard them through the computer's audio like any call.</p>
+
+      <div class="feature">
+        <figure class="shot"><img src="media/app-home.png" width="676" height="1020" loading="lazy" alt="The New meeting screen with a short brief typed in, the language for translations and notes set to English, and the listen-to option set to Meeting and my mic."></figure>
+        <div class="feature-copy">
+          <p class="step">Before the call</p>
+          <h3>Add a sentence of context</h3>
+          <p>Type what the meeting is about and the numbers you already know. Suggested replies use the brief, so they can say "the budget is $40k" instead of something vague. Choose the language you want everything translated into, and whether Whysly should hear only the meeting or the meeting and your microphone.</p>
+        </div>
+      </div>
+
+      <div class="feature flip">
+        <figure class="shot"><img src="media/app-hindi-reply.png" width="684" height="1036" loading="lazy" alt="The live feed with lines labelled They and You. A Hindi question about the budget is translated into English with the Devanagari original underneath, and a suggested reply says forty thousand dollars covers version one."></figure>
+        <div class="feature-copy">
+          <p class="step">While people talk</p>
+          <h3>Both sides, labelled, in your language</h3>
+          <p>The meeting audio and your microphone are captured as two separate streams, so every line is marked <strong>They</strong> or <strong>You</strong> without guessing from voices. Speech in another language is shown translated, with the original in its own script underneath.</p>
+          <p>When the other side asks you something, a suggested reply appears: one sentence you can say, plus the facts behind it from the meeting and your brief. Greetings and small talk are left alone.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <figure class="shot"><img src="media/app-ask.png" width="684" height="1036" loading="lazy" alt="An answer card in the live feed: the question What did they ask me to send, and by when, answered with the project plan and cost breakdown by Friday, quoting what the client said."></figure>
+        <div class="feature-copy">
+          <p class="step">Any time</p>
+          <h3>Ask about the meeting</h3>
+          <p>Missed something? Type a question such as "what did they ask me to send, and by when?" and Whysly answers from the transcript, quoting who said it. It can also draft the follow-up email for you.</p>
+        </div>
+      </div>
+
+      <div class="feature notes-feature">
+        <div class="feature-copy">
+          <p class="step">After the call</p>
+          <h3>Notes are written for you</h3>
+          <p>End the meeting and Whysly writes the notes: a summary, the decisions, action items with owners and deadlines, every question that was asked with the answer you gave, and what is still open. They are saved in <code>Documents\Whysly</code> as a PDF and a Markdown file, followed by the full translated transcript.</p>
+        </div>
+        <div class="notes-pair">
+          <figure class="shot"><img src="media/app-notes.png" width="684" height="1036" loading="lazy" alt="The notes view in the app showing the summary, decisions, action items and questions asked, with buttons to open the PDF or show it in the folder."></figure>
+          <figure class="paper"><img src="media/notes-pdf.png" width="1191" height="1684" loading="lazy" alt="Page one of the generated PDF: the Whysly logo, the meeting title, date, length and languages heard, then summary, decisions, action items table and numbered questions and answers."></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="languages" class="languages" aria-labelledby="languages-title">
+    <div class="wrap lang-grid">
+      <div>
+        <h2 id="languages-title">Languages, installed from Settings</h2>
+        <p>Gemini can recognise speech in many languages out of the box. Language packs make the ones you expect reliable: each pack tells Whysly which script to write the language in and how to tell it apart from languages that sound alike, such as Urdu and Hindi, or Punjabi written in Shahmukhi and in Gurmukhi.</p>
+        <p>Open Settings, press <strong>Install</strong> next to a language, and the pack is downloaded from the project's GitHub repository. Without an internet connection the copy that ships with the app is used. Translations and notes can be written in any of ten languages.</p>
+        <ul class="packs" aria-label="Available language packs">
+          <li><span>English</span><span>built in</span></li>
+          <li><span>Urdu</span><span lang="ur" dir="rtl">اردو</span></li>
+          <li><span>Hindi</span><span lang="hi">हिन्दी</span></li>
+          <li><span>Punjabi</span><span lang="pa">ਪੰਜਾਬੀ</span></li>
+          <li><span>Bengali</span><span lang="bn">বাংলা</span></li>
+          <li><span>Arabic</span><span lang="ar" dir="rtl">العربية</span></li>
+          <li><span>Persian</span><span lang="fa" dir="rtl">فارسی</span></li>
+          <li><span>Turkish</span><span lang="tr">Türkçe</span></li>
+          <li><span>Spanish</span><span lang="es">Español</span></li>
+          <li><span>French</span><span lang="fr">Français</span></li>
+          <li><span>German</span><span lang="de">Deutsch</span></li>
+          <li><span>Portuguese</span><span lang="pt">Português</span></li>
+          <li><span>Chinese (Mandarin)</span><span lang="zh">中文</span></li>
+        </ul>
+        <p class="fine">A new language is one small JSON file in <a href="https://github.com/Sohaib-Sarwar/whysly-2.0/tree/main/language-packs"><code>language-packs/</code></a>, added with a pull request.</p>
+      </div>
+      <figure class="shot"><img src="media/app-language-packs.png" width="676" height="1020" loading="lazy" alt="The Language packs list in Settings: Urdu and Hindi installed with Remove buttons, and Punjabi, Bengali, Arabic, Persian, Turkish, Spanish, French and German with Install buttons."></figure>
+    </div>
+  </section>
+
+  <section id="architecture" class="architecture" aria-labelledby="architecture-title">
+    <div class="wrap">
+      <h2 id="architecture-title">How the AI is used</h2>
+      <p class="section-lede">Whysly is an Electron desktop app. The interface runs in a sandboxed window; audio processing, prompts and every call to Google Gemini happen in the Node.js main process.</p>
+      <figure class="diagram">
+        <img src="media/architecture.svg" width="1600" height="940" loading="lazy" alt="Architecture diagram. Meeting audio and the microphone are captured separately in the renderer and sent as 16 kHz audio to voice activity detection in the main process. A request builder adds the brief, recent transcript and installed language packs. The Gemini client sends audio and prompt to the Google Gemini API and receives streamed text, which a streaming parser turns into IPC events for the live feed and into the meeting session. The notes writer sends the transcript to Gemini for JSON notes and saves PDF and Markdown to Documents\Whysly. Settings install language packs from the GitHub repository.">
+      </figure>
+      <ol class="pipeline">
+        <li><h3>Capture</h3><p>System audio (what the call app plays) and your microphone are recorded as two 16 kHz mono streams, which is how Whysly knows who is speaking.</p></li>
+        <li><h3>Detect speech</h3><p>A voice activity detector with an adaptive noise floor cuts each stream into utterances, so only real speech is sent and nothing is sent during silence.</p></li>
+        <li><h3>One streamed request per utterance</h3><p>The audio goes to Gemini with the brief, the recent transcript and your language packs. The model answers in a fixed format, <code>LANG</code>, <code>TEXT</code>, <code>TRANSLATION</code>, <code>REPLY</code>, and the transcript is shown as soon as its line arrives, before the reply is finished. In the recorded demo, lines appeared about two seconds after each speaker stopped.</p></li>
+        <li><h3>Keep it running</h3><p>Up to five API keys are rotated when one hits its rate limit, three Gemini models are tried in turn, and a duplicate request is sent if the first has not started answering within 3.5 seconds. If your own voice is picked up by both streams, the duplicate line is removed.</p></li>
+        <li><h3>Write the notes</h3><p>At the end, the whole transcript is sent once more and Gemini returns structured JSON. Whysly validates it and renders the PDF and Markdown locally.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="privacy" class="privacy" aria-labelledby="privacy-title">
+    <div class="wrap narrow">
+      <h2 id="privacy-title">Privacy and consent</h2>
+      <dl class="facts">
+        <div><dt>Where audio goes</dt><dd>Speech segments are sent to Google Gemini with your API key, to be transcribed. There is no Whysly server and no account.</dd></div>
+        <div><dt>Where notes are kept</dt><dd>Only on your computer, in <code>Documents\Whysly</code>.</dd></div>
+        <div><dt>Your API keys</dt><dd>Encrypted with Windows data protection (DPAPI) and only decrypted in memory when a request is made.</dd></div>
+        <div><dt>Screen sharing</dt><dd>An optional setting keeps the Whysly window out of screen shares, like presenter notes, so your notes stay yours.</dd></div>
+        <div><dt>Consent</dt><dd>Use Whysly only where everyone in the meeting has agreed to it being transcribed, and follow the recording laws where you and they are.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="download" class="download" aria-labelledby="download-title">
+    <div class="wrap download-grid">
+      <div>
+        <h2 id="download-title">Download Whysly</h2>
+        <p>For Windows 10 and 11, 64-bit. You also need a Google Gemini API key, which you can create for free in Google AI Studio and paste into Whysly the first time it opens.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/Sohaib-Sarwar/whysly-2.0/releases/latest/download/Whysly-Setup.exe">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download Whysly-Setup.exe
+          </a>
+          <a class="btn btn-quiet" href="https://aistudio.google.com/apikey">Get a Gemini API key</a>
+        </div>
+        <p class="fine">The installer is not code-signed yet, so Windows SmartScreen may show a warning the first time. Choose <strong>More info</strong>, then <strong>Run anyway</strong>. Every release is built from the public source by GitHub Actions.</p>
+      </div>
+      <ul class="shortcuts" aria-label="Keyboard shortcuts">
+        <li><kbd>Ctrl Alt R</kbd><span>Start, pause or resume</span></li>
+        <li><kbd>Ctrl Alt E</kbd><span>End the meeting and write notes</span></li>
+        <li><kbd>Ctrl Alt A</kbd><span>Ask about the meeting</span></li>
+        <li><kbd>Ctrl Alt C</kbd><span>Copy the suggested reply</span></li>
+        <li><kbd>Ctrl Alt H</kbd><span>Show or hide Whysly</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="brand small"><img src="media/logo.png" width="22" height="22" alt=""><span>Whysly</span></div>
+    <p>Built by <a href="https://github.com/Sohaib-Sarwar">Sohaib Sarwar</a>. MIT licence. Speech, translation and notes by Google Gemini.</p>
+    <p><a href="https://github.com/Sohaib-Sarwar/whysly-2.0">Source code</a> · <a href="https://github.com/Sohaib-Sarwar/whysly-2.0/releases">Releases</a> · <a href="https://github.com/Sohaib-Sarwar/whysly-2.0/issues">Report a problem</a></p>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>
