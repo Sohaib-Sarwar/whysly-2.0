@@ -13,14 +13,14 @@
       "name": "Urdu",
       "nativeName": "اردو",
       "direction": "rtl",
-      "version": 1
+      "version": 2
     },
     {
       "id": "hi",
       "name": "Hindi",
       "nativeName": "हिन्दी",
       "direction": "ltr",
-      "version": 1
+      "version": 2
     },
     {
       "id": "pa",

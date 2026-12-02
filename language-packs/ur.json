@@ -1,14 +1,14 @@
 {
   "format": 1,
-  "version": 1,
+  "version": 2,
   "id": "ur",
   "name": "Urdu",
   "nativeName": "اردو",
   "direction": "rtl",
   "script": "Urdu (Perso-Arabic) script",
   "recognition": [
-    "Urdu and Hindi sound alike. Persian or Arabic-origin words (bohat, shukriya, zaroor, mutabiq, intezaar, mulaqat) mean Urdu.",
-    "If a sentence could be either Urdu or Hindi, keep the language this speaker used earlier in the meeting, or Urdu if there is none.",
+    "Urdu and Hindi sound alike; decide by vocabulary. Persian or Arabic-origin words mean Urdu: bohat, shukriya, zaroor, zaroori, mutabiq, intezaar, mulaqat, nihayat, tareekh, ahem, mumkin, waqt, khayal, mashwara, darkhwast, behtar, mutaliq.",
+    "If a sentence has no Sanskrit-origin words (see the Hindi pack), it is Urdu, even if it also fits Hindi.",
     "Write English words said inside Urdu speech (budget, deadline, launch, version) in Urdu script as they were pronounced."
   ]
 }

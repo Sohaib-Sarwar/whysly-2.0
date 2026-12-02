@@ -1,14 +1,14 @@
 {
   "format": 1,
-  "version": 1,
+  "version": 2,
   "id": "hi",
   "name": "Hindi",
   "nativeName": "हिन्दी",
   "direction": "ltr",
   "script": "Devanagari",
   "recognition": [
-    "Sanskrit-origin words (dhanyavaad, avashya, anusaar, prastaav, samay) mean Hindi.",
-    "If a sentence could be either Hindi or Urdu, keep the language this speaker used earlier in the meeting.",
+    "Hindi and Urdu sound alike; decide by vocabulary. Sanskrit-origin words mean Hindi: dhanyavaad, avashya, anusaar, prastaav, samay, vishay, vichaar, sampoorn, kaarya, yojana, aavashyak, sambhav, uchit, pashchaat.",
+    "Words shared by both (baat, kaam, hazaar, kya, sab kuch) decide nothing on their own; look for the Sanskrit or Persian-Arabic words.",
     "Write English words said inside Hindi speech (budget, deadline, launch) in Devanagari as they were pronounced."
   ]
 }
