@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "version": 1,
+  "id": "ur",
+  "name": "Urdu",
+  "nativeName": "اردو",
+  "direction": "rtl",
+  "script": "Urdu (Perso-Arabic) script",
+  "recognition": [
+    "Urdu and Hindi sound alike. Persian or Arabic-origin words (bohat, shukriya, zaroor, mutabiq, intezaar, mulaqat) mean Urdu.",
+    "If a sentence could be either Urdu or Hindi, keep the language this speaker used earlier in the meeting, or Urdu if there is none.",
+    "Write English words said inside Urdu speech (budget, deadline, launch, version) in Urdu script as they were pronounced."
+  ]
+}

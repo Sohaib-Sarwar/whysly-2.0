@@ -1,0 +1,16 @@
+Whysly
+Copyright 2026 Sohaib Sarwar. Released under the MIT License (see LICENSE).
+
+Third-party material included in this repository:
+
+- Material Icons (round set), from the @material-design-icons/svg package.
+  Copyright Google LLC. Licensed under the Apache License, Version 2.0.
+  The SVG paths are embedded in src/renderer/icons.js by scripts/build-icons.js.
+
+- Parts of the audio segmentation and API key rotation design were first written
+  for Whysly 1, which started from the OpenCluely project (Apache License 2.0).
+  The code in this repository is a rewrite.
+
+The desktop app is built with Electron (MIT) and packaged with electron-builder (MIT).
+Speech recognition, translation and notes are provided by the Google Gemini API,
+used under Google's terms with the user's own API key.

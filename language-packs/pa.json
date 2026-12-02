@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "version": 1,
+  "id": "pa",
+  "name": "Punjabi",
+  "nativeName": "ਪੰਜਾਬੀ / پنجابی",
+  "direction": "ltr",
+  "script": "Gurmukhi or Shahmukhi",
+  "recognition": [
+    "Punjabi is written in Shahmukhi (Perso-Arabic) in Pakistan and Gurmukhi in India. Use the script that matches the vocabulary: Persian or Arabic-origin words suggest Shahmukhi.",
+    "Do not label Punjabi as Urdu or Hindi: Punjabi uses forms like \"tusi\", \"kithe\", \"hun\", \"karna ae\"."
+  ]
+}

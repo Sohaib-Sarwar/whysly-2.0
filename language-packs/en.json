@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "version": 1,
+  "id": "en",
+  "name": "English",
+  "nativeName": "English",
+  "direction": "ltr",
+  "script": "Latin",
+  "recognition": [
+    "Spell names, products and acronyms the way they appear in the brief or earlier in the meeting.",
+    "Keep regional spelling neutral (US spelling) unless the speaker spells a word out."
+  ]
+}

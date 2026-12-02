@@ -1,0 +1,62 @@
+{
+  "name": "whysly",
+  "productName": "Whysly",
+  "version": "1.0.0",
+  "description": "Real-time meeting assistant: live multilingual transcription and translation, suggested replies, and meeting notes, powered by Google Gemini.",
+  "main": "src/main/main.js",
+  "author": "Sohaib Sarwar",
+  "license": "MIT",
+  "homepage": "https://github.com/Sohaib-Sarwar/whysly-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sohaib-Sarwar/whysly-2.0.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "icons": "node scripts/build-icons.js",
+    "build:win": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "@material-design-icons/svg": "^0.14.15",
+    "electron": "^29.4.6",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.whysly.app",
+    "productName": "Whysly",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "language-packs/**/*",
+      "package.json",
+      "LICENSE"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Whysly-Setup.${ext}",
+      "shortcutName": "Whysly",
+      "uninstallDisplayName": "Whysly"
+    },
+    "copyright": "Copyright © 2026 Sohaib Sarwar"
+  }
+}

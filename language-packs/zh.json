@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "version": 1,
+  "id": "zh",
+  "name": "Chinese (Mandarin)",
+  "nativeName": "中文",
+  "direction": "ltr",
+  "script": "Simplified Chinese characters",
+  "recognition": [
+    "Write Mandarin in Simplified Chinese characters unless the speaker is clearly from Taiwan or Hong Kong, then use Traditional.",
+    "Keep English product names and acronyms in Latin letters."
+  ]
+}

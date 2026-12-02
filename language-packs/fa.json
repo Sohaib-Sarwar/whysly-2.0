@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "version": 1,
+  "id": "fa",
+  "name": "Persian",
+  "nativeName": "فارسی",
+  "direction": "rtl",
+  "script": "Persian (Perso-Arabic) script",
+  "recognition": [
+    "Persian uses the letters پ چ ژ گ and the Persian forms ی and ک; use them instead of the Arabic forms.",
+    "Do not label Persian as Arabic or Urdu: listen for \"ast\", \"mikonam\", \"khahesh mikonam\"."
+  ]
+}

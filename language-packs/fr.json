@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "version": 1,
+  "id": "fr",
+  "name": "French",
+  "nativeName": "Français",
+  "direction": "ltr",
+  "script": "Latin",
+  "recognition": [
+    "Use French accents and elisions (l'équipe, qu'il).",
+    "Keep the speaker's choice of \"tu\" or \"vous\"."
+  ]
+}

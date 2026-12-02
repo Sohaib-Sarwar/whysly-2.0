@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "version": 1,
+  "id": "hi",
+  "name": "Hindi",
+  "nativeName": "हिन्दी",
+  "direction": "ltr",
+  "script": "Devanagari",
+  "recognition": [
+    "Sanskrit-origin words (dhanyavaad, avashya, anusaar, prastaav, samay) mean Hindi.",
+    "If a sentence could be either Hindi or Urdu, keep the language this speaker used earlier in the meeting.",
+    "Write English words said inside Hindi speech (budget, deadline, launch) in Devanagari as they were pronounced."
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "format": 1,
+  "packs": [
+    {
+      "id": "en",
+      "name": "English",
+      "nativeName": "English",
+      "direction": "ltr",
+      "version": 1
+    },
+    {
+      "id": "ur",
+      "name": "Urdu",
+      "nativeName": "اردو",
+      "direction": "rtl",
+      "version": 1
+    },
+    {
+      "id": "hi",
+      "name": "Hindi",
+      "nativeName": "हिन्दी",
+      "direction": "ltr",
+      "version": 1
+    },
+    {
+      "id": "pa",
+      "name": "Punjabi",
+      "nativeName": "ਪੰਜਾਬੀ / پنجابی",
+      "direction": "ltr",
+      "version": 1
+    },
+    {
+      "id": "bn",
+      "name": "Bengali",
+      "nativeName": "বাংলা",
+      "direction": "ltr",
+      "version": 1
+    },
+    {
+      "id": "ar",
+      "name": "Arabic",
+      "nativeName": "العربية",
+      "direction": "rtl",
+      "version": 1
+    },
+    {
+      "id": "fa",
+      "name": "Persian",
+      "nativeName": "فارسی",
+      "direction": "rtl",
+      "version": 1
+    },
+    {
+      "id": "tr",
+      "name": "Turkish",
+      "nativeName": "Türkçe",
+      "direction": "ltr",
+      "version": 1
+    },
+    {
+      "id": "es",
+      "name": "Spanish",
+      "nativeName": "Español",
+      "direction": "ltr",
+      "version": 1
+    },
+    {
+      "id": "fr",
+      "name": "French",
+      "nativeName": "Français",
+      "direction": "ltr",
+      "version": 1
+    },
+    {
+      "id": "de",
+      "name": "German",
+      "nativeName": "Deutsch",
+      "direction": "ltr",
+      "version": 1
+    },
+    {
+      "id": "pt",
+      "name": "Portuguese",
+      "nativeName": "Português",
+      "direction": "ltr",
+      "version": 1
+    },
+    {
+      "id": "zh",
+      "name": "Chinese (Mandarin)",
+      "nativeName": "中文",
+      "direction": "ltr",
+      "version": 1
+    }
+  ]
+}

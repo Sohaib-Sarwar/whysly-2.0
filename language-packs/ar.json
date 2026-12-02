@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "version": 1,
+  "id": "ar",
+  "name": "Arabic",
+  "nativeName": "العربية",
+  "direction": "rtl",
+  "script": "Arabic script",
+  "recognition": [
+    "Transcribe dialect speech (Gulf, Levantine, Egyptian) as spoken; do not convert it into Modern Standard Arabic.",
+    "Keep numbers as the speaker said them; write digits in Western form (0-9) for dates and amounts."
+  ]
+}

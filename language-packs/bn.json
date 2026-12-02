@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "version": 1,
+  "id": "bn",
+  "name": "Bengali",
+  "nativeName": "বাংলা",
+  "direction": "ltr",
+  "script": "Bengali script",
+  "recognition": [
+    "Write Bengali in Bengali script, not Latin transliteration.",
+    "Keep English loanwords in Bengali script as pronounced."
+  ]
+}

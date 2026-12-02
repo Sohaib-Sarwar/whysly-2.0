@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "version": 1,
+  "id": "pt",
+  "name": "Portuguese",
+  "nativeName": "Português",
+  "direction": "ltr",
+  "script": "Latin",
+  "recognition": [
+    "Use Portuguese accents and ç.",
+    "Transcribe Brazilian and European Portuguese as spoken."
+  ]
+}

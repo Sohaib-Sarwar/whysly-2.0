@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "version": 1,
+  "id": "de",
+  "name": "German",
+  "nativeName": "Deutsch",
+  "direction": "ltr",
+  "script": "Latin",
+  "recognition": [
+    "Capitalise nouns and use ä ö ü ß.",
+    "Keep compound words joined (Projektplan, Kostenaufstellung)."
+  ]
+}

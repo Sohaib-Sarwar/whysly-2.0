@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob: data:">
+  <title>Whysly</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="titlebar">
+    <div class="brand"><img src="../../assets/whysly.png" alt=""><span>Whysly</span></div>
+    <span class="status" id="status"><span class="dot"></span><span id="statusText">Ready</span></span>
+    <span class="spacer"></span>
+    <div class="tb-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Switch theme"><span data-icon="light_mode"></span></button>
+      <button class="icon-btn" id="settingsBtn" aria-label="Settings"><span data-icon="settings"></span></button>
+      <button class="icon-btn" id="minBtn" aria-label="Minimize"><span data-icon="remove"></span></button>
+      <button class="icon-btn danger" id="hideBtn" aria-label="Hide (Ctrl+Alt+H)"><span data-icon="close"></span></button>
+    </div>
+  </header>
+
+  <!-- First run: add an API key -->
+  <section class="view" id="view-setup" hidden>
+    <div class="scroll">
+      <h1>Set up Whysly</h1>
+      <p class="lead">Whysly listens to your meeting, transcribes and translates it live, suggests replies when you're asked something, and writes the notes when you finish.</p>
+      <div class="features">
+        <div class="feature"><span data-icon="record_voice_over"></span><div><b>Who said what</b><span>Their audio and your mic are kept apart, so every line is labelled They or You.</span></div></div>
+        <div class="feature"><span data-icon="translate"></span><div><b>Any language in, yours out</b><span>English, Urdu, Hindi, Arabic and more, translated as people speak.</span></div></div>
+        <div class="feature"><span data-icon="description"></span><div><b>Notes you can send</b><span>Summary, decisions, action items and the full transcript as a PDF.</span></div></div>
+      </div>
+      <div class="field">
+        <label for="setupKey">Gemini API key</label>
+        <input class="input" id="setupKey" type="password" placeholder="Paste your key" autocomplete="off" spellcheck="false">
+        <p class="hint">Free from <a href="#" data-link="https://aistudio.google.com/apikey">Google AI Studio</a>. It's encrypted on this computer and only sent to Google.</p>
+        <p class="msg" id="setupMsg" hidden></p>
+      </div>
+      <button class="btn primary block" id="setupSave">Save and continue</button>
+    </div>
+  </section>
+
+  <!-- Before a meeting -->
+  <section class="view" id="view-home" hidden>
+    <div class="scroll">
+      <h1>New meeting</h1>
+      <p class="lead">Start when the call begins. Whysly keeps working in the background.</p>
+      <div class="field">
+        <label for="brief">What's this meeting about? <span class="optional">(optional)</span></label>
+        <textarea class="input" id="brief" placeholder="e.g. Kickoff with Northwind about the delivery app. I'm the project lead. Budget is fixed at $40k; launch target is March."></textarea>
+        <p class="hint">Suggested replies use this, so they can mention your real numbers and names.</p>
+      </div>
+      <div class="field">
+        <label for="targetLanguage">Translate and write notes in</label>
+        <select class="input" id="targetLanguage"></select>
+      </div>
+      <div class="field">
+        <span class="label">Listen to</span>
+        <div class="segmented" id="audioMode">
+          <button data-value="both" aria-pressed="true">Meeting and my mic</button>
+          <button data-value="meeting" aria-pressed="false">Meeting only</button>
+        </div>
+        <p class="hint">Meeting audio is whatever your computer plays: Meet, Teams, Zoom or any call app.</p>
+      </div>
+    </div>
+    <div class="footer">
+      <button class="btn primary block" id="startBtn"><span data-icon="mic"></span>Start meeting <kbd>Ctrl Alt R</kbd></button>
+    </div>
+  </section>
+
+  <!-- During a meeting -->
+  <section class="view" id="view-live" hidden>
+    <div class="feed" id="feed">
+      <div class="empty" id="feedEmpty"><span data-icon="hearing"></span>Listening. What people say appears here.</div>
+    </div>
+    <div class="reply" id="reply" hidden>
+      <div class="reply-head">
+        <span class="reply-title">Suggested reply</span>
+        <span class="spacer"></span>
+        <button class="icon-btn" id="replyCopy" aria-label="Copy (Ctrl+Alt+C)"><span data-icon="content_copy"></span></button>
+        <button class="icon-btn" id="replyClose" aria-label="Dismiss"><span data-icon="close"></span></button>
+      </div>
+      <p class="reply-q" id="replyQ"></p>
+      <div class="reply-body md" id="replyBody"></div>
+    </div>
+    <div class="footer">
+      <div class="ask">
+        <textarea id="askInput" rows="1" placeholder="Ask about this meeting (Ctrl+Alt+A)"></textarea>
+        <button class="btn" id="askBtn" aria-label="Ask"><span data-icon="send"></span></button>
+      </div>
+      <div class="controls">
+        <button class="btn" id="pauseBtn"><span data-icon="pause"></span><span>Pause</span></button>
+        <button class="btn primary" id="endBtn"><span data-icon="description"></span>End and write notes</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- After a meeting -->
+  <section class="view" id="view-notes" hidden>
+    <div class="scroll notes" id="notesBody"></div>
+    <div class="footer">
+      <div class="saved" id="notesSaved"><span data-icon="task_alt"></span><span>Saved to Documents\Whysly as PDF and Markdown.</span></div>
+      <div class="controls">
+        <button class="btn" id="openPdf"><span data-icon="open_in_new"></span>Open PDF</button>
+        <button class="btn" id="openFolder"><span data-icon="folder_open"></span>Show in folder</button>
+      </div>
+      <button class="btn primary block" id="newMeeting"><span data-icon="add"></span>New meeting</button>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section class="view" id="view-settings" hidden>
+    <div class="scroll">
+      <div class="row settings-head">
+        <h1>Settings</h1>
+      </div>
+
+      <h2 class="section-title">Gemini API keys</h2>
+      <div id="keyList"></div>
+      <div class="ask add-key">
+        <input class="input" id="newKey" type="password" placeholder="Add another key" autocomplete="off" spellcheck="false">
+        <button class="btn" id="addKey"><span data-icon="add"></span>Add</button>
+      </div>
+      <p class="hint">With several free keys, Whysly moves to the next one when a key reaches its limit. Keys are encrypted with Windows data protection.</p>
+      <div class="row test-row">
+        <button class="btn" id="testKeys"><span data-icon="check"></span>Test</button>
+        <p class="msg" id="keyMsg"></p>
+      </div>
+
+      <h2 class="section-title">Language packs</h2>
+      <p class="hint lead">Install the languages spoken in your meetings. A pack tells Whysly which languages to expect, which script to write them in and how to tell similar languages apart. Other languages are still transcribed without one.</p>
+      <div id="packList" class="pack-list" aria-live="polite"><p class="hint">Loading language packs…</p></div>
+
+      <h2 class="section-title">Meeting</h2>
+      <div class="toggle-row">
+        <div><b>Suggest replies</b><span>When the other side asks you something, show a reply you can use.</span></div>
+        <label class="switch"><input type="checkbox" id="optReplies"><i></i></label>
+      </div>
+      <div class="toggle-row">
+        <div><b>Keep Whysly private on screen share</b><span>Like presenter notes: you see Whysly, people watching your shared screen don't.</span></div>
+        <label class="switch"><input type="checkbox" id="optPrivacy"><i></i></label>
+      </div>
+
+      <h2 class="section-title">Shortcuts</h2>
+      <table class="shortcuts">
+        <tr><td>Start, pause or resume</td><td><kbd>Ctrl Alt R</kbd></td></tr>
+        <tr><td>End meeting and write notes</td><td><kbd>Ctrl Alt E</kbd></td></tr>
+        <tr><td>Ask about the meeting</td><td><kbd>Ctrl Alt A</kbd></td></tr>
+        <tr><td>Copy suggested reply</td><td><kbd>Ctrl Alt C</kbd></td></tr>
+        <tr><td>Show or hide Whysly</td><td><kbd>Ctrl Alt H</kbd></td></tr>
+      </table>
+
+      <h2 class="section-title">About</h2>
+      <p class="hint flush">Whysly. Audio and transcripts are sent to Google Gemini to be processed; notes are saved only on this computer. Only use Whysly where everyone in the meeting has agreed to it being transcribed.</p>
+      <div class="row about-actions">
+        <button class="btn" id="quitBtn"><span data-icon="close"></span>Quit Whysly</button>
+        <button class="btn" data-link="https://github.com/Sohaib-Sarwar/whysly-2.0"><span data-icon="open_in_new"></span>Source code</button>
+      </div>
+    </div>
+    <div class="footer">
+      <button class="btn block" id="settingsBack"><span data-icon="arrow_back"></span>Back</button>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span data-icon="info" id="toastIcon"></span><span id="toastText"></span>
+  <button id="toastClose" aria-label="Dismiss"><span data-icon="close"></span></button>
+</div>
+
+<script src="icons.js"></script>
+<script src="markdown.js"></script>
+<script src="audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

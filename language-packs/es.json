@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "version": 1,
+  "id": "es",
+  "name": "Spanish",
+  "nativeName": "Español",
+  "direction": "ltr",
+  "script": "Latin",
+  "recognition": [
+    "Use accents and the opening marks ¿ and ¡ as in standard Spanish.",
+    "Transcribe Latin American and European Spanish as spoken; do not normalise vocabulary."
+  ]
+}

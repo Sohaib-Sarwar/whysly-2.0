@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "version": 1,
+  "id": "tr",
+  "name": "Turkish",
+  "nativeName": "Türkçe",
+  "direction": "ltr",
+  "script": "Latin with Turkish letters",
+  "recognition": [
+    "Use the Turkish letters ç ğ ı İ ö ş ü; distinguish dotted and dotless i."
+  ]
+}
