@@ -10,6 +10,7 @@ import { MdPause, MdPlayArrow } from "react-icons/md";
 type Turn = {
   who: "They" | "You";
   lang: string;
+  code: string;
   text: string;
   original?: string;
   rtl?: boolean;
@@ -21,6 +22,7 @@ const TURNS: Turn[] = [
   {
     who: "They",
     lang: "Urdu",
+    code: "ur",
     original: "بہت اچھا، کیا آپ مارچ تک پہلا ورژن لانچ کر سکتے ہیں؟",
     rtl: true,
     text: "Very good, can you launch the first version by March?",
@@ -29,12 +31,14 @@ const TURNS: Turn[] = [
   {
     who: "You",
     lang: "English",
+    code: "en",
     text: "Yes, March works, as long as we freeze the scope this week.",
     before: ["! 429 RESOURCE_EXHAUSTED on key 1: rotating to key 2"],
   },
   {
     who: "They",
     lang: "Hindi",
+    code: "hi",
     original: "और बजट के बारे में क्या? क्या चालिस हजार डॉलर में सब कुछ हो जाएगा?",
     text: "And what about the budget? Will everything be covered in forty thousand dollars?",
     reply: "Yes, $40k covers version one; online payments come in phase two.",
@@ -63,9 +67,9 @@ function rawFor(index: number): string {
   return [
     ...(t.before ?? []),
     `> request · Gemini · streaming · key ${key} of 5`,
-    `LANG: ${t.lang}`,
+    `LANG: ${t.code}`,
     `TEXT: ${t.original ?? t.text}`,
-    `TRANSLATION: ${t.original ? t.text : "none"}`,
+    `TRANSLATION: ${t.original ? t.text : "="}`,
     `REPLY: ${t.reply ?? "none"}`,
   ].join("\n");
 }

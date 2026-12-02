@@ -1,0 +1,293 @@
+<div align="center">
+
+<img src="assets/whysly.png" alt="Whysly logo" width="96" height="96">
+
+# Whysly
+
+**Every meeting, documented and understood.**
+
+Live transcript and translation during the call. Summary, decisions and action items the moment it ends.
+
+[**Website**](https://whysly.vercel.app) · [**Download for Windows**](https://github.com/Sohaib-Sarwar/whysly-2.0/releases/latest/download/Whysly-Setup.exe) · [**How it works**](#how-it-works) · [**Roadmap**](#roadmap)
+
+[![Release](https://img.shields.io/github/v/release/Sohaib-Sarwar/whysly-2.0?style=flat-square&color=7c3aed)](https://github.com/Sohaib-Sarwar/whysly-2.0/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Sohaib-Sarwar/whysly-2.0/total?style=flat-square&color=7c3aed)](https://github.com/Sohaib-Sarwar/whysly-2.0/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/Sohaib-Sarwar/whysly-2.0/ci.yml?branch=main&style=flat-square&label=tests)](https://github.com/Sohaib-Sarwar/whysly-2.0/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4?style=flat-square)](https://github.com/Sohaib-Sarwar/whysly-2.0/releases/latest)
+
+[![Electron](https://img.shields.io/badge/Electron-29-47848F?style=flat-square&logo=electron&logoColor=white)](https://www.electronjs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-22-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![Google Gemini](https://img.shields.io/badge/Google%20Gemini-API-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
+[![Vercel](https://img.shields.io/badge/site-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://whysly.vercel.app)
+
+<br>
+
+<img src="site/public/shots/app-urdu-reply.png" alt="Whysly during a call: a question asked in Urdu, shown in English with the original underneath and a suggested reply" width="300">
+&nbsp;&nbsp;
+<img src="site/public/shots/notes-pdf.png" alt="The meeting notes PDF Whysly wrote when the call ended" width="424">
+
+<sub>Real captures from the app: a question asked in Urdu during a client call, and the notes PDF written when the call ended.</sub>
+
+</div>
+
+---
+
+## The problem
+
+Every meeting creates work: decisions, deadlines, promises to send something by Friday. Most of it is lost.
+
+- **Decisions fade.** A week later, nobody agrees on what was decided or who owns the next step.
+- **You can't be everywhere.** Back-to-back calls and clashing meetings mean whatever you miss is gone.
+- **Language splits the room.** When a client or colleague switches to their own language, half the room loses the thread.
+- **Every hour of meetings costs another hour.** Notes, recaps and follow-ups are written by hand, after the call.
+
+## How Whysly solves it
+
+Whysly is a Windows desktop app that sits next to the call app you already use (Meet, Teams, Zoom, Slack, Webex). No bot joins the meeting. It hears the meeting audio and your microphone as two separate streams and uses Google Gemini to:
+
+| During the call | When it ends |
+|---|---|
+| Write down both sides, labelled **They** and **You** | A **summary** of what was discussed |
+| **Translate** other languages into yours, keeping the original script | **Decisions** that were made |
+| **Suggest one sentence to say** when you are asked a question, using your brief | **Action items** with owners and deadlines |
+| **Answer questions about the meeting** ("what did they ask me to send?") | Every **question with the answer given** |
+| | The full **translated transcript**, as **PDF and Markdown** |
+
+You can leave Whysly documenting a meeting you can only half attend, and read the notes afterwards.
+
+## Features
+
+- **Two-stream speaker labels**: meeting audio (Windows loopback) and microphone are captured separately, so every line is correctly marked They or You without voice guessing.
+- **Live multilingual transcription**: each utterance is transcribed in its own script (Urdu in Urdu script, Hindi in Devanagari) and translated into your language.
+- **Language packs**: install the languages you expect from Settings. 13 packs ship today; adding one is a single JSON file.
+- **Suggested replies**: when the other side asks something, a one-sentence answer appears with the facts behind it from the meeting and your brief. Greetings and small talk are ignored.
+- **Ask the meeting**: free-form questions answered from the transcript, quoting who said it. It can draft the follow-up email.
+- **Meeting notes**: summary, decisions, action items, Q&A and transcript, rendered locally to an A4 PDF and Markdown in `Documents\Whysly`.
+- **Notes in ten languages**: English, Urdu, Hindi, Arabic, Spanish, French, German, Portuguese, Turkish, Chinese.
+- **Hidden from screen share**: like presenter notes, you see Whysly and people watching your shared screen don't (can be turned off).
+- **Resilient by design**: up to five API keys with automatic rotation, fallback across models, hedged requests and a stall timeout.
+- **Private**: no server and no account. Audio goes from your computer to Google under your own key. Keys are encrypted with Windows data protection.
+
+### Use cases
+
+| | |
+|---|---|
+| **Meetings you can't fully attend** | Leave it listening; read the summary, decisions and what was asked of you afterwards. |
+| **A record of every meeting** | A dated PDF with decisions, owners and deadlines for every call. |
+| **Client and sales calls** | Answer with your real numbers from the brief; never miss a request. |
+| **Cross-border teams** | Everyone speaks the language they think in; you read yours. |
+| **Stand-ups and reviews** | Action items with owners, captured without a note-taker. |
+
+## How it works
+
+<p align="center">
+  <img src="docs/architecture.svg" alt="Whysly architecture: capture, voice activity detection, request builder, Gemini client, streaming parser, session and notes writer" width="100%">
+</p>
+
+The website shows this pipeline running live, replaying real output from the recorded demo: **[whysly.vercel.app/#how](https://whysly.vercel.app/#how)**.
+
+```mermaid
+flowchart LR
+    subgraph Renderer["Renderer (sandboxed UI)"]
+        SYS["Meeting audio<br/>(WASAPI loopback)"]
+        MIC["Microphone<br/>(echo cancellation)"]
+        UI["Live feed, reply card,<br/>ask box"]
+    end
+    subgraph Main["Main process (Node.js)"]
+        VAD["Voice activity detection<br/>per speaker"]
+        REQ["Request builder<br/>audio + brief + transcript + packs"]
+        CLI["Gemini client<br/>key pool, fallback, hedging"]
+        PAR["Streaming parser<br/>LANG / TEXT / TRANSLATION / REPLY"]
+        SES["Meeting session<br/>They / You transcript"]
+        NOTES["Notes writer<br/>JSON to PDF + Markdown"]
+    end
+    GEM[("Google Gemini API")]
+    DOCS[("Documents\\Whysly")]
+    GH[("GitHub<br/>language-packs/")]
+
+    SYS -- "16 kHz PCM" --> VAD
+    MIC -- "16 kHz PCM" --> VAD
+    VAD -- "WAV utterance" --> REQ --> CLI
+    CLI -- "audio + prompt" --> GEM
+    GEM -- "SSE stream" --> CLI --> PAR
+    PAR -- "IPC events" --> UI
+    PAR --> SES --> NOTES
+    NOTES -- "transcript in, JSON out" --> GEM
+    NOTES --> DOCS
+    GH -- "install pack" --> REQ
+```
+
+### Voice processing, step by step
+
+1. **Capture.** The renderer records two streams at 16 kHz mono: the computer's sound output through Windows WASAPI loopback (`getDisplayMedia` with `audio: 'loopback'`), which is everyone else in the call, and your microphone through `getUserMedia` with echo cancellation, noise suppression and auto gain. Keeping them separate is how Whysly knows who is speaking.
+2. **Voice activity detection.** In the main process, each stream runs through its own energy-based segmenter ([`src/meeting/segmenter.js`](src/meeting/segmenter.js)):
+   - an **adaptive noise floor** with hysteresis (more energy is needed to start speech than to continue it);
+   - **700 ms** of silence ends an utterance; bursts under **500 ms** are discarded as noise;
+   - monologues are cut at **15 s**, and **300 ms of pre-roll** keeps the first syllable.
+
+   Only real speech leaves the computer; silence and background noise never do.
+3. **One streamed request per utterance.** The utterance is encoded as WAV and sent with a prompt containing your brief, the recent transcript and the installed language packs. Up to three utterances are in flight at once, so a slow answer never blocks the next line.
+4. **Streaming parse.** Gemini answers in a fixed line format:
+   ```text
+   LANG: ur
+   TEXT: بہت اچھا، کیا آپ مارچ تک پہلا ورژن لانچ کر سکتے ہیں؟
+   TRANSLATION: Very good, can you launch the first version by March?
+   REPLY: Yes, we can target a March launch for version one.
+   ```
+   [`UtteranceParser`](src/meeting/utterance-parser.js) reads the SSE stream incrementally, so the transcript line is on screen before the suggested reply has finished generating.
+5. **Session.** Lines are stored with They/You labels and timestamps. If the microphone also picks up the meeting audio, the duplicate is detected by text similarity and dropped.
+6. **Notes.** When the meeting ends, the full transcript is sent once more with a request for structured JSON (`responseMimeType: application/json`). The result is validated, then rendered locally to an A4 PDF (Electron `printToPDF`) and a Markdown file.
+
+### The AI layer
+
+| Concern | How it is handled |
+|---|---|
+| **Prompting** | Every instruction sent to Gemini lives in [`src/ai/prompts.js`](src/ai/prompts.js), so behaviour is reviewed in one place. Replies must not invent facts, numbers or commitments that are not in the meeting or the brief. |
+| **Latency** | One streamed request returns transcript, translation and reply together; minimal thinking for live turns; the UI renders each field as soon as its line completes. |
+| **Rate limits** | A key pool of up to five keys classifies errors (rate limit, auth, overload) and rotates keys automatically ([`src/ai/key-pool.js`](src/ai/key-pool.js)). |
+| **Availability** | Fallback across three models in order; if no response has started after **3.5 s** a duplicate (hedged) request races the first and the loser is cancelled; after **15 s** with no answer, the next model is tried. |
+| **Structured output** | Notes are requested as JSON and validated before rendering, so a malformed answer can never produce a broken PDF. |
+| **Language accuracy** | Language packs tell the model which languages to expect, which script to write and how to tell close languages apart (Urdu vs Hindi, Shahmukhi vs Gurmukhi Punjabi). |
+
+## Language packs
+
+Gemini recognises many languages on its own. A language pack makes a language **expected**, so detection, script and spelling are reliable. Packs are installed from **Settings → Language packs**: Whysly downloads the latest version from this repository and falls back to the copy bundled with the app when offline.
+
+Available today: English (built in), Urdu, Hindi, Punjabi, Bengali, Arabic, Persian, Turkish, Spanish, French, German, Portuguese and Mandarin Chinese.
+
+<details>
+<summary><b>Add a language in one pull request</b></summary>
+
+Create `language-packs/<code>.json` and add it to [`language-packs/index.json`](language-packs/index.json):
+
+```json
+{
+  "format": 1,
+  "version": 1,
+  "id": "sw",
+  "name": "Swahili",
+  "nativeName": "Kiswahili",
+  "direction": "ltr",
+  "script": "Latin script",
+  "recognition": [
+    "Swahili speakers often mix in English words; keep them in English."
+  ]
+}
+```
+
+Packs are data that ends up in a prompt, so the app only keeps known, bounded fields: the id must be a 2–3 letter code, names are limited to 40 characters, and at most six recognition rules of 400 characters each are used ([`src/main/language-packs.js`](src/main/language-packs.js)).
+
+</details>
+
+## Privacy and security
+
+- **No Whysly server and no account.** Speech segments go from your computer straight to the Google Gemini API under your own key.
+- **Only speech is sent.** Voice activity detection drops silence and background audio before anything leaves the computer.
+- **Keys are encrypted** with Electron `safeStorage` (Windows DPAPI) and only decrypted in memory when a request is made. They are never logged.
+- **Notes stay local** in `Documents\Whysly`.
+- **Sandboxed UI**: the renderer runs with context isolation and a strict Content Security Policy; all network and file access happens in the main process.
+
+> [!IMPORTANT]
+> Ask before you transcribe. Recording people without their consent is illegal in some places. Use Whysly where everyone in the meeting has agreed.
+
+## Getting started
+
+### Install
+
+1. Download **[Whysly-Setup.exe](https://github.com/Sohaib-Sarwar/whysly-2.0/releases/latest/download/Whysly-Setup.exe)** from the latest release and run it.
+2. Create a free Gemini API key at [Google AI Studio](https://aistudio.google.com/apikey) and paste it into Whysly. You can add up to five.
+3. Optionally install language packs and write a one-line brief, then press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> when the call starts.
+
+> [!WARNING]
+> The installer is not code-signed yet, so Windows SmartScreen may warn you the first time. Choose **More info**, then **Run anyway**.
+
+### Keyboard shortcuts
+
+| Shortcut | Action |
+|---|---|
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> | Start, pause or resume the meeting |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd> | End the meeting and write the notes |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd> | Ask a question about the meeting |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> | Copy the suggested reply |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd> | Show or hide Whysly |
+
+### Build from source
+
+Requires Windows 10 or 11 and Node.js 22.
+
+```bash
+git clone https://github.com/Sohaib-Sarwar/whysly-2.0.git
+cd whysly-2.0
+npm ci
+npm start            # run the app
+npm test             # unit tests (node:test)
+npm run build:win    # installer in dist/Whysly-Setup.exe
+```
+
+For development, a key can also come from the `GEMINI_API_KEY` environment variable (for example `GEMINI_API_KEY=YOUR_API_KEY`). Keys from Whysly 1's `.env` file are moved into encrypted storage on first run. Never commit a key.
+
+### Releases
+
+Pushing a `v*` tag runs [`release.yml`](.github/workflows/release.yml): install, test, build the NSIS installer and publish it to GitHub Releases. Every push to `main` runs the tests in [`ci.yml`](.github/workflows/ci.yml). The website in [`site/`](site) is a Next.js app deployed to Vercel on every push.
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Desktop app | Electron 29 (main process, preload bridge, sandboxed renderer) |
+| Audio | Web Audio API, WASAPI loopback via `getDisplayMedia`, `getUserMedia` |
+| Speech, translation, replies, notes | Google Gemini API (REST, server-sent events) |
+| Voice activity detection | Custom energy-based segmenter in Node.js |
+| Notes | HTML template rendered with `printToPDF`, plus Markdown |
+| Storage | JSON settings, keys encrypted with `safeStorage` (DPAPI) |
+| Tests | `node:test` |
+| Packaging and CI | electron-builder (NSIS), GitHub Actions |
+| Website | Next.js 16, React 19, Tailwind CSS 4, Vercel |
+
+## Project structure
+
+```text
+src/
+  main/        Electron main process: windows, tray, shortcuts, IPC, settings, language packs, logger
+  meeting/     segmenter (VAD), pipeline (queue + parallel requests), session, utterance parser, notes
+  ai/          Gemini client (streaming, fallback, hedging), key pool, prompts
+  renderer/    sandboxed UI: live feed, reply card, settings, audio capture
+  preload.js   the only bridge between UI and main process
+language-packs/  one JSON file per language, plus index.json
+test/            unit tests for the segmenter, parser, session, notes, key pool and packs
+site/            the website (Next.js), deployed to whysly.vercel.app
+docs/            architecture diagram
+```
+
+## Roadmap
+
+- [x] Two-stream capture with They / You labels
+- [x] Live transcription and translation with original script
+- [x] Suggested replies grounded in a meeting brief
+- [x] Ask questions about the meeting while it runs
+- [x] Meeting notes as PDF and Markdown
+- [x] Language packs installed from GitHub
+- [x] Key rotation, model fallback and hedged requests
+- [x] Automated tests, CI and release builds
+- [ ] Code-signed installer (no SmartScreen warning)
+- [ ] Join a scheduled meeting automatically from the calendar and document it while you are away
+- [ ] Send the notes by email or to Slack, Notion or Google Docs when the meeting ends
+- [ ] Search across all past meetings
+- [ ] Speaker names inside the meeting audio (diarization), not only They and You
+- [ ] On-device speech recognition as an offline option
+- [ ] macOS and Linux builds
+- [ ] More language packs from the community
+
+## Contributing
+
+Issues and pull requests are welcome. The easiest first contribution is a [language pack](#language-packs). Please run `npm test` before opening a pull request.
+
+## Acknowledgements
+
+Parts of the audio segmentation and key rotation design were first written for Whysly 1, which started from the open-source [OpenCluely](https://github.com/TechyCSR/OpenCluely) project (Apache 2.0). The code in this repository is a rewrite. Icons are Google's [Material Icons](https://fonts.google.com/icons) (Apache 2.0). See [NOTICE](NOTICE).
+
+## License
+
+[MIT](LICENSE) © 2026 Sohaib Sarwar
